@@ -295,6 +295,7 @@ export const work: Work[] = [
     year: "2026",
     status: "Capstone",
     advisor: "Dr. Nisha Ahuja",
+    repo: "https://github.com/pg1575/MindScope",
     stack: ["Next.js", "TypeScript", "Express.js", "MongoDB", "Python", "Pandas", "Matplotlib", "Chart.js", "Gemini"],
     metrics: [
       { value: "1,100", label: "records analysed" },
