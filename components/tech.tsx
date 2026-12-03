@@ -37,6 +37,8 @@ const map: Record<string, Icon> = {
   "Express.js": pick("siExpress"),
   MongoDB: pick("siMongodb"),
   "Chart.js": pick("siChartdotjs"),
+  pytest: pick("siPytest"),
+  "GitHub Actions": pick("siGithubactions"),
 };
 
 // Dark brand colours vanish on the dark page, so lift them to the text colour.

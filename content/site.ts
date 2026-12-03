@@ -343,36 +343,52 @@ export const work: Work[] = [
   {
     slug: "flappybird-rl",
     kind: "project",
-    title: "FlappyBird RL",
-    short: "A Deep Q-Network that learns to play FlappyBird from scratch — in a game engine I also built.",
+    title: "FlappyBird RL v2",
+    short: "A Double Dueling DQN that reaches the 1,000-pipe cap on Easy and Normal, in a game you can play, watch, train and race.",
     year: "2026",
-    stack: ["Python", "PyTorch", "Pygame", "NumPy", "DQN"],
+    stack: ["Python", "PyTorch", "Gymnasium", "NumPy", "Pygame", "pytest", "GitHub Actions"],
     metrics: [
-      { value: "8", label: "state features" },
-      { value: "2", label: "actions: flap or don’t" },
+      { value: "100%", label: "reach 1,000 pipes, Easy/Normal" },
+      { value: "848", label: "avg pipes on Hard" },
+      { value: "51", label: "automated tests + CI" },
     ],
     summary:
-      "A Deep Q-Network that learns when to flap — trained with experience replay inside a Flappy Bird environment I built in Pygame.",
+      "A Flappy Bird game with a Deep Q-Network agent that learns to play it. Play it yourself, watch the AI think in real time, train a new agent from scratch inside the game, or race it on identical pipes. A full rebuild of my college project.",
     repo: "https://github.com/pg1575/flappy-bird",
+    media: [
+      {
+        src: "/work/flappybird-watch-ai.webp",
+        alt: "Watch AI mode: the agent flies through the pipes while a live panel shows its neural network, what it sees and each flap-or-glide decision",
+      },
+    ],
     sections: [
+      {
+        heading: "Results",
+        body: [
+          "Tested on 20 games per difficulty with seeds it never trained on, capped at 1,000 pipes: Easy and Normal reach the cap in every game, Hard averages 848 pipes (75% reach the cap) and Insane averages 37.",
+          "Adding pipe speed as an input and training on randomised worlds lifted Hard from an average of 113–460 to 848. Insane, with moving pipes and shrinking gaps, is the next target.",
+        ],
+      },
       {
         heading: "The agent",
         body: [
-          "Deep Q-Network with an 8-feature state representation and a 2-action space.",
-          "Experience replay, mini-batch training and reward shaping, implemented in PyTorch.",
+          "Double DQN with a dueling network, 3-step returns and prioritized experience replay on a custom vectorised sum-tree, stabilised with a target network, Huber loss, gradient clipping and learning-rate decay.",
+          "10 normalised inputs. Every training episode randomises gap size, pipe speed, pipe spacing and moving pipes, and the final model was picked from snapshots of two training seeds, then tested on unseen ones.",
+          "Diagnosed DQN’s “peak then collapse” instability (uniform replay fell from 1,000 pipes to 14) and fixed it with prioritized replay, a lower learning rate, a 1% exploration floor and snapshot selection.",
         ],
       },
       {
-        heading: "The environment",
+        heading: "Engine & game",
         body: [
-          "Built the game itself in Pygame: physics, pipe generation, collision detection and scoring — so the agent and the world could be tuned together.",
+          "A deterministic, frame-based engine separated from rendering runs at about 1M frames/s, wrapped in a Gymnasium environment that passes check_env. The rebuild fixed v1 bugs: rewards accumulating across steps, a score that counted time instead of pipes, and pipes spawned on a real-time clock.",
+          "In pygame at 60 FPS (under 8 ms a frame): Watch AI shows a live network view, gradient-saliency explanations of each decision, Q-values and sensor overlays from 1x to MAX speed; Train AI has a live dashboard; Human vs AI races three calibrated AI levels on identical pipes.",
         ],
       },
       {
-        heading: "Reward design",
+        heading: "Engineering",
         body: [
-          "Positive reward for staying alive, passing pipes and moving toward the gap centre; negative reward for hitting pipes or the screen edges.",
-          "Training scores are plotted live with Matplotlib to watch the agent improve.",
+          "51 automated tests, including every UI screen run without a display, with GitHub Actions CI running ruff and pytest on Python 3.10 and 3.12.",
+          "Fixed a PyTorch thread-contention problem for 12× faster in-game training, and batched evaluation runs about 5× faster. Training CLI with CSV and TensorBoard logs; works with both pygame and pygame-ce.",
         ],
       },
     ],
