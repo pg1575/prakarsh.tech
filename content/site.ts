@@ -19,7 +19,7 @@ export const site = {
     years: "2023 – 2027",
   },
   focus: [
-    "QA at Evaratus — getting better at testing, debugging and finding edge cases in RL environments.",
+    "QA at Arcfront — getting better at testing, debugging and finding edge cases in RL environments.",
     "Building AI/ML projects: a DQN agent that plays FlappyBird and a Transformer–RAG system that catches SMS scams.",
     "Two research papers under review: AI-based scam detection and groundwater time-series forecasting.",
   ],
@@ -79,8 +79,8 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    company: "Evaratus",
-    formerly: "Scaler AI Labs",
+    company: "Arcfront",
+    formerly: "Evaratus · Scaler AI Labs",
     logo: "/logos/evaratus.png",
     logoDark: true,
     role: "QA Intern",

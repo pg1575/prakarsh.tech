@@ -24,7 +24,7 @@ export default async function Home() {
 
 **Role:** ${hero.role}
 **Location:** ${site.location.city}
-**Status:** QA Intern at Evaratus (formerly Scaler AI Labs)
+**Status:** QA Intern at Arcfront (formerly Evaratus, Scaler AI Labs)
 
 ## Current focus
 ${site.focus.map((f) => `- ${f}`).join("\n")}
@@ -101,7 +101,7 @@ ${site.focus.map((f) => `- ${f}`).join("\n")}
 
           <div className="card pad" style={{ minHeight: 336 }}>
             <p className="label tiny sub">{nowPlaying ? "On loop" : "Right now"}</p>
-            <div className="np-row live"><span className="dot" /><span className="label">{nowPlaying ? "Now playing" : "Building · Evaratus"}</span></div>
+            <div className="np-row live"><span className="dot" /><span className="label">{nowPlaying ? "Now playing" : "Building · Arcfront"}</span></div>
             <p className="np-title">{nowPlaying ? nowPlaying.title : "RL environments"}</p>
             <p className="np-artist" style={{ margin: 0 }}>{nowPlaying ? nowPlaying.artist : "Validating tasks, hunting edge cases"}</p>
             <div className="np-bars" aria-hidden>{Array.from({ length: 12 }).map((_, i) => <i key={i} style={{ animationDelay: `${i * 0.11}s` }} />)}</div>

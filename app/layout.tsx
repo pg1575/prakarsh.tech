@@ -10,7 +10,7 @@ const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display:
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 const hand = Caveat({ subsets: ["latin"], variable: "--font-caveat", display: "swap" });
 
-const description = `${site.role} at Bennett University. QA intern at Evaratus. Reinforcement learning, Transformer–RAG scam detection, time-series forecasting.`;
+const description = `${site.role} at Bennett University. QA intern at Arcfront. Reinforcement learning, Transformer–RAG scam detection, time-series forecasting.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description,
   applicationName: `${site.name} - Portfolio`,
   authors: [{ name: site.name, url: site.url }],
-  keywords: ["Prakarsh Goel", "data science", "machine learning", "reinforcement learning", "QA", "Evaratus", "Bennett University"],
+  keywords: ["Prakarsh Goel", "data science", "machine learning", "reinforcement learning", "QA", "Arcfront", "Bennett University"],
   alternates: { canonical: "/" },
   openGraph: { type: "website", locale: "en_IN", url: site.url, siteName: site.name, title: site.name, description },
   twitter: { card: "summary_large_image", creator: "@pg_1575", title: site.name, description },

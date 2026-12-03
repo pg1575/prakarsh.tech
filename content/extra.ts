@@ -12,7 +12,7 @@ export const hero = {
   extraHand: "(and losing to them)",
   handLine: "Final-year B.Tech Data Science at",
   pills: [
-    { kind: "signal", text: "QA Intern at Evaratus" },
+    { kind: "signal", text: "QA Intern at Arcfront" },
     { kind: "pin", text: "Electronic City, Bengaluru" },
   ],
 };
@@ -89,7 +89,7 @@ export const playlist: { name: string; url: string; tracks: { title: string; art
 export const loadout = {
   quote: "Charged, synced, signed in, and somehow still training.",
   hardware: [
-    { kind: "laptop", name: "MacBook Air 13″ · M5", note: "Work machine · Evaratus, RL QA, all official things", os: "macOS", year: "M5 · 2026", url: "https://www.apple.com/in/macbook-air/" },
+    { kind: "laptop", name: "MacBook Air 13″ · M5", note: "Work machine · Arcfront, RL QA, all official things", os: "macOS", year: "M5 · 2026", url: "https://www.apple.com/in/macbook-air/" },
     { kind: "laptop", name: "MacBook Air 15″ · M2", note: "Personal · projects, research, notebooks", os: "macOS", year: "M2", url: "https://www.apple.com/in/macbook-air/" },
   ],
   phones: [
