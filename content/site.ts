@@ -53,13 +53,13 @@ export const site = {
     ],
     // Courses running this semester get a live dot.
     current: ["Advanced Database Management Systems"],
-    capstone: { name: "MindScope", note: "A student well-being platform, built this semester as a team of three. I handled the data analysis.", href: "/projects#mindscope" },
+    capstone: { name: "MindScope", note: "A student well-being platform, built this semester as a team of three. I owned the data pipeline and the Insights page.", href: "/projects#mindscope" },
   },
   focus: [
     "QA at Arcfront — getting better at testing, debugging and finding edge cases in RL environments.",
     "Building AI/ML projects: a DQN agent that plays FlappyBird and a Transformer–RAG system that catches SMS scams.",
     "Two research papers under review: AI-based scam detection and groundwater time-series forecasting.",
-    "Final-year capstone: MindScope, a student well-being platform. I handled the data analysis.",
+    "Final-year capstone: MindScope, a student well-being platform. I built its data pipeline and Insights page.",
   ],
   location: {
     city: "Electronic City, Bengaluru",
@@ -119,7 +119,7 @@ export const experience: Experience[] = [
   {
     company: "Arcfront",
     formerly: "Evaratus · Scaler AI Labs",
-    logo: "/logos/evaratus.png",
+    logo: "/logos/arcfront.png",
     logoDark: true,
     role: "QA Intern",
     type: "Intern",
@@ -291,45 +291,49 @@ export const work: Work[] = [
     kind: "project",
     title: "MindScope",
     fullTitle: "MindScope: A Web-Based Platform for Student Mental Well-being and Academic Stress Awareness",
-    short: "A student well-being platform: self-assessments, mood tracking and a dashboard, plus insights from 1,100 students’ stress data.",
+    short: "A student well-being platform: check-ins, a mood journal and a dashboard, plus insights from 1,100 students’ stress data.",
     year: "2026",
     status: "Capstone",
     advisor: "Dr. Nisha Ahuja",
     stack: ["Next.js", "TypeScript", "Express.js", "MongoDB", "Python", "Pandas", "Matplotlib", "Chart.js", "Gemini"],
     metrics: [
-      { value: "1,100", label: "student records analysed" },
+      { value: "1,100", label: "records analysed" },
       { value: "r = −0.76", label: "self-esteem vs stress" },
-      { value: "r = −0.75", label: "sleep quality vs stress" },
+      { value: "90% vs 7%", label: "high stress: poor vs good sleep" },
     ],
     summary:
-      "Our final-year capstone at Bennett University, built with Geetesh Dalal and Mehul Kataria: a web platform where students take self-assessments, log their mood and follow their trends on a personal dashboard, next to an insights page built from a public student-stress dataset. My part was the data: cleaning, exploratory analysis and the insights.",
+      "Our final-year capstone at Bennett University, built with Geetesh Dalal and Mehul Kataria. Students check in on their well-being and stress, keep a private mood journal, follow their trends on a dashboard, and explore what a public student-stress dataset shows. I owned the data side: the Python analysis pipeline and the app’s Insights page.",
     media: [
       {
-        src: "/work/mindscope-heatmap.webp",
-        alt: "Correlation heatmap of anxiety, depression, self-esteem, sleep quality, study load, social support and stress level from the MindScope dataset analysis",
+        src: "/work/mindscope-insights.webp",
+        alt: "MindScope’s Insights page: a bar chart of how each of the 20 factors moves with stress level",
       },
     ],
     sections: [
       {
         heading: "What it does",
         body: [
-          "Students sign in, take structured well-being and academic-stress self-assessments scored with predefined rules, and log their mood over time.",
-          "A personal dashboard charts their results and mood trends, while a separate insights page explains what a public dataset says about student stress.",
-          "Gemini suggests general coping strategies, alongside links to trusted support resources. It’s built for awareness and self-reflection, not diagnosis.",
+          "Three check-ins scored on the server: the WHO-5 well-being index, the PSS-10 perceived stress scale and our own Stress Factors Check, all clearly labelled as non-diagnostic.",
+          "A private mood journal and a dashboard with trends, a 12-week mood calendar and patterns from the student’s own tags.",
+          "A Gemini coping assistant that checks every message for crisis language first and goes straight to helplines when needed. If Gemini is unavailable, it falls back to a library of 16 curated strategies.",
+          "Installable as an app, with helplines that still show when the connection drops.",
         ],
       },
       {
         heading: "My part: the data",
         body: [
-          "Cleaned and explored the Kaggle Student Stress Level dataset: 1,100 students, 20 psychological, physiological, academic, social and environmental factors, and an encoded stress level.",
-          "No missing values or duplicates, and the three stress levels are almost evenly split (33.9%, 32.5%, 33.5%).",
-          "Self-esteem (r = −0.76) and sleep quality (r = −0.75) move most strongly against stress; anxiety (0.74) and depression (0.73) move most strongly with it. Associations, not causes.",
+          "Built the Python pipeline (Pandas, NumPy, Matplotlib) that runs seven data-quality checks on the Kaggle Student Stress Level dataset, then analyses 20 psychological, physiological, academic, social and environmental factors against stress level.",
+          "Strongest links: self-esteem (r = −0.76), bullying (0.75) and sleep quality (−0.75). Among students with the two poorest sleep ratings, 90% were in the highest stress level, against 7% of the best sleepers.",
+          "Flagged the caveats too: 19 of the 20 factors correlate with stress at |r| ≥ 0.5, unusually uniform for survey data, so the app presents the patterns as illustrative associations, not causes.",
+          "Built the Insights page: six interactive charts, each with how to read it, its limitations and a data table.",
         ],
       },
       {
         heading: "Under the hood",
         body: [
-          "Next.js and TypeScript front end, an Express.js REST API, and MongoDB keeping each student’s records separate from the aggregate dataset findings. Charts in Chart.js; analysis in Python with Pandas and Matplotlib.",
+          "Next.js and TypeScript front end, an Express.js REST API with Zod validation, and MongoDB keeping each student’s records separate from the dataset findings. Charts in Chart.js.",
+          "bcrypt-hashed passwords, httpOnly session cookies, a strict Content-Security-Policy and rate limits. Zero WCAG 2.2 AA violations in axe-core scans and a Lighthouse accessibility score of 100.",
+          "Tested end to end: 16 pipeline tests check every exported number against a recalculation from the raw CSV, alongside backend API tests and 13 Playwright journeys.",
           "Complete and running end to end locally since November 2026.",
         ],
       },
