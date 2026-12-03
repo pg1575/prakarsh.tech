@@ -32,6 +32,11 @@ const map: Record<string, Icon> = {
   Gemini: pick("siGooglegemini"),
   Docker: pick("siDocker"),
   Selenium: pick("siSelenium"),
+  "Next.js": pick("siNextdotjs"),
+  TypeScript: pick("siTypescript"),
+  "Express.js": pick("siExpress"),
+  MongoDB: pick("siMongodb"),
+  "Chart.js": pick("siChartdotjs"),
 };
 
 // Dark brand colours vanish on the dark page, so lift them to the text colour.

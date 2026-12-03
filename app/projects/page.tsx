@@ -8,7 +8,7 @@ import { work } from "@/content/site";
 
 export const metadata: Metadata = { title: "Projects", alternates: { canonical: "/projects" } };
 const art: Record<string, React.ReactNode> = { "scamshield-ai": <ScamArt />, "groundwater-forecasting": <WaterArt />, "flappybird-rl": <FlappyArt />, "virtual-assistant": <VoiceArt /> };
-const cat: Record<string, string> = { "scamshield-ai": "NLP · Security", "groundwater-forecasting": "Time series · Climate", "flappybird-rl": "Reinforcement learning", "virtual-assistant": "Automation · Voice", "boston-housing": "Statistics · Data analysis" };
+const cat: Record<string, string> = { mindscope: "Web app · Data analytics", "scamshield-ai": "NLP · Security", "groundwater-forecasting": "Time series · Climate", "flappybird-rl": "Reinforcement learning", "virtual-assistant": "Automation · Voice", "boston-housing": "Statistics · Data analysis" };
 
 export default function ProjectsPage() {
   return (

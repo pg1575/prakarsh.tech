@@ -3,6 +3,9 @@ import { useState } from "react";
 import type { SocialPost } from "@/content/extra";
 import { Chat, Share, Bookmark } from "./icons";
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const monthYear = (d: string) => { const [y, m] = d.split("-").map(Number); return m ? `${MONTHS[m - 1]} ${y}` : String(y); };
+
 function Post({ p }: { p: SocialPost }) {
   const [v, setV] = useState(0);
   const [saved, setSaved] = useState(false);
@@ -21,7 +24,7 @@ function Post({ p }: { p: SocialPost }) {
       <div className="post-body">
         <div className="post-top">
           <div>
-            <small><b>r/social</b> · Posted by u/pg1575 · {p.when}</small>
+            <small><b>r/social</b> · Posted by u/pg1575 · <time dateTime={p.date}>{monthYear(p.date)}</time></small>
             <h2>{p.title}</h2>
             <p>{p.body}</p>
           </div>
@@ -43,7 +46,7 @@ function Post({ p }: { p: SocialPost }) {
 
 export default function Feed({ posts }: { posts: SocialPost[] }) {
   const [sort, setSort] = useState<"hot" | "new" | "top">("hot");
-  const list = sort === "top" ? [...posts].sort((a, b) => b.votes - a.votes) : posts;
+  const list = sort === "top" ? [...posts].sort((a, b) => b.votes - a.votes) : sort === "new" ? [...posts].sort((a, b) => b.date.localeCompare(a.date)) : posts;
   return (
     <>
       <div className="sorts">

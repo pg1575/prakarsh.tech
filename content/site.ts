@@ -17,11 +17,49 @@ export const site = {
     logo: "/logos/bennett.png",
     degree: "B.Tech, Data Science",
     years: "2023 – 2027",
+    place: "Greater Noida, UP",
+    status: "Semester 7 of 8",
+    // Key courses from the university course plan, shown on /work.
+    coursework: [
+      {
+        group: "AI & machine learning",
+        courses: ["Artificial Intelligence & Machine Learning", "Applications of AI", "Soft Computing", "AI and Society"],
+      },
+      {
+        group: "Data & analytics",
+        courses: [
+          "Data Mining & Predictive Modelling",
+          "Time Series Analysis",
+          "Big Data Analytics & Business Intelligence",
+          "Business Intelligence & Analytics (NPTEL)",
+          "Advanced Database Management Systems",
+        ],
+      },
+      {
+        group: "Computer science",
+        courses: [
+          "Design & Analysis of Algorithms",
+          "Competitive Programming",
+          "High Performance Computing",
+          "Operating Systems",
+          "Computer Networks",
+          "Automata Theory & Computability",
+        ],
+      },
+      {
+        group: "Maths & research",
+        courses: ["Linear Algebra & Differential Equations", "Discrete Mathematical Structures", "Undergraduate Research in CSE"],
+      },
+    ],
+    // Courses running this semester get a live dot.
+    current: ["Advanced Database Management Systems"],
+    capstone: { name: "MindScope", note: "A student well-being platform, built this semester as a team of three. I handled the data analysis.", href: "/projects#mindscope" },
   },
   focus: [
     "QA at Arcfront — getting better at testing, debugging and finding edge cases in RL environments.",
     "Building AI/ML projects: a DQN agent that plays FlappyBird and a Transformer–RAG system that catches SMS scams.",
     "Two research papers under review: AI-based scam detection and groundwater time-series forecasting.",
+    "Final-year capstone: MindScope, a student well-being platform. I handled the data analysis.",
   ],
   location: {
     city: "Electronic City, Bengaluru",
@@ -145,7 +183,12 @@ export const experience: Experience[] = [
       {
         title: "Books & payables",
         body: "Maintain financial records and manage accounts payable and receivable for smooth transaction handling.",
-        tags: ["Accounts", "Reporting"],
+        tags: ["Accounts payable", "Accounts receivable"],
+      },
+      {
+        title: "Tracking & reporting",
+        body: "Support day-to-day business operations with organised financial tracking and reporting.",
+        tags: ["Financial tracking", "Reporting"],
       },
     ],
   },
@@ -244,6 +287,55 @@ export const work: Work[] = [
     ],
   },
   {
+    slug: "mindscope",
+    kind: "project",
+    title: "MindScope",
+    fullTitle: "MindScope: A Web-Based Platform for Student Mental Well-being and Academic Stress Awareness",
+    short: "A student well-being platform: self-assessments, mood tracking and a dashboard, plus insights from 1,100 students’ stress data.",
+    year: "2026",
+    status: "Capstone",
+    advisor: "Dr. Nisha Ahuja",
+    stack: ["Next.js", "TypeScript", "Express.js", "MongoDB", "Python", "Pandas", "Matplotlib", "Chart.js", "Gemini"],
+    metrics: [
+      { value: "1,100", label: "student records analysed" },
+      { value: "r = −0.76", label: "self-esteem vs stress" },
+      { value: "r = −0.75", label: "sleep quality vs stress" },
+    ],
+    summary:
+      "Our final-year capstone at Bennett University, built with Geetesh Dalal and Mehul Kataria: a web platform where students take self-assessments, log their mood and follow their trends on a personal dashboard, next to an insights page built from a public student-stress dataset. My part was the data: cleaning, exploratory analysis and the insights.",
+    media: [
+      {
+        src: "/work/mindscope-heatmap.webp",
+        alt: "Correlation heatmap of anxiety, depression, self-esteem, sleep quality, study load, social support and stress level from the MindScope dataset analysis",
+      },
+    ],
+    sections: [
+      {
+        heading: "What it does",
+        body: [
+          "Students sign in, take structured well-being and academic-stress self-assessments scored with predefined rules, and log their mood over time.",
+          "A personal dashboard charts their results and mood trends, while a separate insights page explains what a public dataset says about student stress.",
+          "Gemini suggests general coping strategies, alongside links to trusted support resources. It’s built for awareness and self-reflection, not diagnosis.",
+        ],
+      },
+      {
+        heading: "My part: the data",
+        body: [
+          "Cleaned and explored the Kaggle Student Stress Level dataset: 1,100 students, 20 psychological, physiological, academic, social and environmental factors, and an encoded stress level.",
+          "No missing values or duplicates, and the three stress levels are almost evenly split (33.9%, 32.5%, 33.5%).",
+          "Self-esteem (r = −0.76) and sleep quality (r = −0.75) move most strongly against stress; anxiety (0.74) and depression (0.73) move most strongly with it. Associations, not causes.",
+        ],
+      },
+      {
+        heading: "Under the hood",
+        body: [
+          "Next.js and TypeScript front end, an Express.js REST API, and MongoDB keeping each student’s records separate from the aggregate dataset findings. Charts in Chart.js; analysis in Python with Pandas and Matplotlib.",
+          "Complete and running end to end locally since November 2026.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "flappybird-rl",
     kind: "project",
     title: "FlappyBird RL",
@@ -336,17 +428,17 @@ export const stack: { group: string; note: string; items: string[] }[] = [
   {
     group: "Data science",
     note: "Turning spreadsheets into opinions, then checking them.",
-    items: ["Data analysis", "Statistics", "Data visualisation", "Predictive modelling", "Time-series forecasting"],
+    items: ["Data analysis", "Statistics", "Hypothesis testing", "Regression", "Data visualisation", "Predictive modelling", "Time-series forecasting"],
   },
   {
     group: "Machine learning",
     note: "From gradient boosting to agents that learn by failing.",
-    items: ["Reinforcement learning", "DQN", "Transformers", "RAG", "LSTM", "XGBoost", "Neural networks"],
+    items: ["Reinforcement learning", "DQN", "Transformers", "RAG", "NLP", "LSTM", "XGBoost", "Neural networks"],
   },
   {
     group: "QA & testing",
     note: "Finding the edge case before production does.",
-    items: ["RL task validation", "Edge-case analysis", "Debugging"],
+    items: ["RL task validation", "Edge-case analysis", "Debugging", "Test automation", "Selenium", "Docker"],
   },
   {
     group: "Languages",
@@ -356,7 +448,7 @@ export const stack: { group: string; note: string; items: string[] }[] = [
   {
     group: "Libraries & tools",
     note: "What’s open in the other tab.",
-    items: ["PyTorch", "NumPy", "Pygame", "Matplotlib", "SpeechRecognition", "pyttsx3", "Git"],
+    items: ["PyTorch", "NumPy", "Pandas", "SciPy", "statsmodels", "Seaborn", "Matplotlib", "Pygame", "SpeechRecognition", "pyttsx3", "Jupyter", "Git"],
   },
 ];
 

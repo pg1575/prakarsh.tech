@@ -35,14 +35,15 @@ export const map = { lat: 12.8452, lon: 77.6602, zoom: 13, label: "Electronic Ci
 export const marquee = ["Python", "PyTorch", "NumPy", "Transformers", "RAG", "DQN", "LSTM", "XGBoost", "SQL", "C++", "Docker", "Selenium", "Git", "Claude", "Foundry", "Matplotlib"];
 
 
-export type SocialPost = { id: string; title: string; body: string; when: string; votes: number; images: { src: string; alt: string }[] };
+export type SocialPost = { id: string; title: string; body: string; date: string; votes: number; images: { src: string; alt: string }[] };
+// `date` is "YYYY-MM" (shown as e.g. "Oct 2026"); the "new" sort uses it.
 // TODO: add more posts with your own photos + captions.
 export const socialPosts: SocialPost[] = [
   {
     id: "evaratus-week-one",
     title: "First weeks at Evaratus",
     body: "New desk, new mug, a lot of RL environments to break. Thumbs up for now.",
-    when: "2w ago",
+    date: "2026-10",
     votes: 214,
     images: [
       { src: "/images/mug.webp", alt: "Prakarsh giving two thumbs up behind a Scaler AI Labs mug" },
@@ -53,7 +54,7 @@ export const socialPosts: SocialPost[] = [
     id: "kainchi-dham",
     title: "Kainchi Dham, Uttarakhand.",
     body: "Pine hills, cold river, zero network. Best debugging session I’ve had all year.",
-    when: "3mo ago",
+    date: "2026-07",
     votes: 342,
     images: [{ src: "/images/kainchi.webp", alt: "Prakarsh at Kainchi Dham temple complex" }],
   },
@@ -61,7 +62,7 @@ export const socialPosts: SocialPost[] = [
     id: "planespotting",
     title: "Planespotting by the runway",
     body: "Every takeoff is a well-tuned control problem. Stayed for six of them.",
-    when: "5mo ago",
+    date: "2026-05",
     votes: 189,
     images: [{ src: "/images/runway.webp", alt: "Prakarsh leaning on a flyover railing beside an airport runway" }],
   },
@@ -105,7 +106,7 @@ export const loadout = {
 };
 
 export type Paper = { title: string; authors: string; venue: string; publisher: string; logo: string; date: string; url: string; doi?: string; kind: string };
-// Reading list for my capstone on predicting student stress with machine learning.
+// Reading list on student stress + machine learning, read for my capstone (MindScope).
 export const papers: Paper[] = [
   { title: "An explainable machine learning framework for academic stress classification among university students: a comparative multi-dataset study with ablation analysis and statistical significance testing", authors: "Omarbekova, Nazyrova, Bekmanova et al.", venue: "Frontiers in Computer Science", publisher: "Frontiers", logo: "/logos/issuers/frontiersin.org.png", date: "2026-07", url: "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2026.1886274/full", doi: "10.3389/fcomp.2026.1886274", kind: "Journal article" },
   { title: "Leveraging Machine Learning to Foresee Students’ Stress, Anxiety, and Depression in the COVID-19 Environment", authors: "Karmakar, Sarkar, Chatterjee et al.", venue: "Journal of The Institution of Engineers (India): Series B", publisher: "Springer", logo: "/logos/issuers/springer.com.png", date: "2026-09", url: "https://link.springer.com/article/10.1007/s40031-026-01375-9", doi: "10.1007/s40031-026-01375-9", kind: "Journal article" },

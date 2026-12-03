@@ -25,6 +25,7 @@ export default async function Home() {
 **Role:** ${hero.role}
 **Location:** ${site.location.city}
 **Status:** QA Intern at Arcfront (formerly Evaratus, Scaler AI Labs)
+**Education:** ${site.education.degree}, ${site.education.school} (${site.education.years})
 
 ## Current focus
 ${site.focus.map((f) => `- ${f}`).join("\n")}
@@ -35,6 +36,7 @@ ${site.focus.map((f) => `- ${f}`).join("\n")}
 
 ## Index
 - [Work](${site.url}/work)
+- [Education](${site.url}/work#education)
 - [Projects](${site.url}/projects)
 - [Paper shelf](${site.url}/paper-shelf)
 - [Certifications](${site.url}/certifications)
