@@ -1,183 +1,125 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site, socials, stack } from "@/content/site";
-import { hero, quote, nowPlaying, leetcode } from "@/content/extra";
-import LeetCode from "@/components/LeetCode";
-import { certs } from "@/content/certs";
-import { ArrowUpRight, Mail, Phone, Pin, Doc, Clip } from "@/components/icons";
-import CopyBtn from "@/components/Copy";
-import MapCard from "@/components/MapCard";
-import GitHubHeatmap, { contributionTotal } from "@/components/GitHubHeatmap";
+import Fracture from "@/components/Fracture";
+import Lab from "@/components/Lab";
+import SkillMap from "@/components/SkillMap";
+import Src from "@/components/Src";
+import Timeline from "@/components/Timeline";
+import { SourcesToggle } from "@/components/Toggles";
+import Visual from "@/components/Visual";
+import { loadPosts, postDate } from "@/components/MediumFeed";
+import { education, experience, projects, quote, site } from "@/content/site";
 
 export const revalidate = 21600;
 
-const Rail = () => <div className="rail" aria-hidden><i /></div>;
-
 export default async function Home() {
-  const total = await contributionTotal(site.github);
-  const all = [...socials.primary, ...socials.secondary];
-  const elsewhere = ["LinkedIn", "GitHub", "Instagram", "Medium"].map((n) => all.find((s) => s.name === n)!).filter(Boolean);
-  const issuers = new Set(certs.map((c) => c.issuer)).size;
-  const topIssuers = ["DeepLearning.AI", "Johns Hopkins University", "Google", "IBM"].map((n) => ({ n, c: certs.filter((x) => x.issuer === n).length }));
-
-  const agentMd = `# ${site.name}
-
-**Role:** ${hero.role}
-**Location:** ${site.location.city}
-**Status:** QA Intern at Arcfront (formerly Evaratus, Scaler AI Labs)
-**Education:** ${site.education.degree}, ${site.education.school} (${site.education.years})
-
-## Current focus
-${site.focus.map((f) => `- ${f}`).join("\n")}
-
-## Contact
-- Email: ${site.contact.email}
-- WhatsApp: ${site.contact.whatsapp}
-
-## Index
-- [Work](${site.url}/work)
-- [Education](${site.url}/work#education)
-- [Projects](${site.url}/projects)
-- [Paper shelf](${site.url}/paper-shelf)
-- [Certifications](${site.url}/certifications)
-- [LeetCode](https://leetcode.com/u/${leetcode.user}/)
-- [Blog](${site.url}/blog)
-- [Resume](${site.url}/resume)`;
-
+  const posts = (await loadPosts(site.medium)).slice(0, 3);
+  const job = experience[0];
   return (
-    <div className="gutter">
-      <div className="agent"><pre>{agentMd}</pre></div>
-
-      {/* hero */}
-      <section className="hero not-agent" data-mm>
-        <p className="hola glow-acc">hola &nbsp;·&nbsp; i’m ◢</p>
-        <div className="hero-grid">
-          <div className="avatar">
-            <Image src="/images/portrait.webp" alt="Prakarsh Goel" width={160} height={160} priority />
-          </div>
-
-          <div>
-            <p className="label">{hero.role}</p>
-            <h1 className="glow-text">{hero.name[0]}<br />{hero.name[1]}</h1>
-            {hero.lines.map((l) => <p className="body" key={l}>{l}</p>)}
-            <p className="body">
-              {hero.accentLine[0]}<span className="acc">{hero.accentLine[1]}</span>{hero.accentLine[2]}
-              <br />{hero.extraLine} <span className="hand" style={{ fontSize: 22 }}>{hero.extraHand}</span>
-            </p>
-            <p className="hand-line">
-              {hero.handLine}
-              <Image src={site.education.logo} alt="Bennett University" width={30} height={30} />
-            </p>
-            <div className="pills">
-              {hero.pills.map((p) => (
-                <span className="pill-sm" key={p.text}>{p.kind === "signal" ? <span className="sig" /> : <Pin />}{p.text}</span>
-              ))}
+    <>
+      <section className="hero">
+        <div className="wrap">
+          <h1>
+            <span className="sr">Prakarsh Goel builds models, then breaks them.</span>
+            <span className="hero-type" aria-hidden>
+              <span className="l1">Prakarsh Goel</span>
+              <span className="l2">builds models,</span>
+              <span className="l3">then <Fracture word="breaks" /> them.</span>
+            </span>
+          </h1>
+          <div className="hero-foot">
+            <Image src="/images/portrait.webp" alt="Prakarsh Goel" width={132} height={132} priority />
+            <div>
+              <p>I test reinforcement-learning environments as a QA intern at Arcfront, and study Computer Science (Data Science) at Bennett University.</p>
+              <Src>Resume, Experience and Education</Src>
             </div>
-          </div>
-
-          <div className="focus-col">
-            <div className="focus-card">
-              <Clip className="clip" />
-              <p className="label">Current focus</p>
-              <ul>{site.focus.map((f) => <li key={f}>{f}</li>)}</ul>
-            </div>
-            <div className="copy-row">
-              <span className="ic"><Mail /></span>
-              <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
-              <CopyBtn value={site.contact.email} label="email" />
-            </div>
-            <div className="copy-row">
-              <span className="ic"><Phone /></span>
-              <a href={site.contact.whatsappLink} target="_blank" rel="noreferrer">{site.contact.whatsapp} <span style={{ color: "var(--fg-subtle)" }}>(WhatsApp)</span></a>
-              <CopyBtn value={site.contact.whatsapp.replace(/\s/g, "")} label="WhatsApp number" />
+            <div className="hero-cta">
+              <a className="btn" href="#projects">See the projects</a>
+              <Link className="btn line" href="/resume">Read my resume</Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* §01 status */}
-      <section className="sec not-agent" data-mm>
-        <div className="sec-head"><div><p className="eyebrow">§01 · status</p><h2 className="glow-text">Where, what, who.</h2></div></div>
-        <div className="status">
-          <MapCard />
-
-          <div className="card pad" style={{ minHeight: 336 }}>
-            <p className="label tiny sub">{nowPlaying ? "On loop" : "Right now"}</p>
-            <div className="np-row live"><span className="dot" /><span className="label">{nowPlaying ? "Now playing" : "Building · Arcfront"}</span></div>
-            <p className="np-title">{nowPlaying ? nowPlaying.title : "RL environments"}</p>
-            <p className="np-artist" style={{ margin: 0 }}>{nowPlaying ? nowPlaying.artist : "Validating tasks, hunting edge cases"}</p>
-            <div className="np-bars" aria-hidden>{Array.from({ length: 12 }).map((_, i) => <i key={i} style={{ animationDelay: `${i * 0.11}s` }} />)}</div>
-          </div>
-
-          <div className="card pad">
-            <p className="label tiny sub">Find me elsewhere</p>
-            <div className="elsewhere">
-              {elsewhere.map((s) => (
-                <a key={s.name} href={s.href} target="_blank" rel="noreferrer">
-                  <span><small>{s.name}</small><b>{s.handle.startsWith("@") ? s.handle : `@${s.handle}`}</b></span>
-                  <ArrowUpRight />
-                </a>
-              ))}
-            </div>
-            <Link href="/resume" className="resume-mini">
-              <Clip className="clip" />
-              <Doc className="doc" />
-              <span><b>RESUME</b><small>PDF · open in tab</small></span>
-              <ArrowUpRight className="go" />
-            </Link>
-          </div>
+      <section className="sec wrap" id="projects" aria-labelledby="projects-h">
+        <div className="sec-top">
+          <h2 id="projects-h">Things I built</h2>
+          <p>Two research papers under review and three projects. Every claim on this site comes from my resume or a public repository. <SourcesToggle /></p>
         </div>
-        <blockquote className="quote">{quote}</blockquote>
-      </section>
-
-      <Rail />
-
-      {/* §02 stack */}
-      <section className="sec not-agent" data-mm>
-        <div className="sec-head">
-          <div><p className="eyebrow">§02 · stack</p><h2 className="glow-text">What I reach for.</h2></div>
-          <p className="aside">A snapshot of my employability as of this morning. Tomorrow’s snapshot is still training.</p>
-        </div>
-        <div className="stack">
-          {stack.map((g) => (
-            <div className="card" key={g.group}>
-              <h3>{g.group}<span>{g.items.length}</span></h3>
-              <p>{g.note}</p>
-              <ul className="chips">{g.items.map((t) => <li className="chip" key={t}>{t}</li>)}</ul>
-            </div>
+        <div className="spreads">
+          {projects.map((p) => (
+            <article className={`spread ${p.slug}`} key={p.slug}>
+              {p.shots?.[0].video
+                ? <div className="spread-art"><Visual p={p} /></div>
+                : <Link className="spread-art" href={`/projects/${p.slug}`} tabIndex={-1} aria-hidden><Visual p={p} /></Link>}
+              <div className="spread-text">
+                <p className="meta">{p.area}, {p.year}{p.status && <>. {p.status}</>}</p>
+                <h3><Link href={`/projects/${p.slug}`}>{p.title}</Link></h3>
+                <p>{p.line}</p>
+                {p.figure && <p className="figure"><b>{p.figure.value}</b> {p.figure.label}</p>}
+                <Src>{p.src}</Src>
+              </div>
+            </article>
           ))}
         </div>
       </section>
 
-      {/* §03 git */}
-      <section className="sec not-agent" data-mm>
-        <div className="sec-head"><div><p className="eyebrow">§03 · git activity</p><h2 className="glow-text">{total !== null ? `${total} contributions this year` : "Commit history"}</h2></div></div>
-        <GitHubHeatmap user={site.github} />
-      </section>
-
-      <Rail />
-
-      {/* §04 coding profile */}
-      <section className="sec not-agent" data-mm>
-        <LeetCode user={leetcode.user} />
-      </section>
-
-      <Rail />
-
-      {/* §05 credentials */}
-      <section className="sec not-agent" data-mm>
-        <div className="sec-head">
-          <div>
-            <p className="eyebrow">§05 · credentials</p>
-            <h2 className="glow-text">{certs.length} certifications <small>- across {issuers} issuers</small></h2>
+      <section className="lab-sec" id="lab" aria-labelledby="lab-h">
+        <div className="wrap">
+          <div className="sec-top">
+            <h2 id="lab-h">Your turn to break something</h2>
+            <p>At work I push environments until they fail, then write down how to make it happen again. Try it. This pilot follows a simple hand-written rule, not my trained agent, so it will crack. Every failure can be replayed.</p>
           </div>
-          <Link href="/certifications" className="label" style={{ color: "var(--fg-muted)" }}>Full shelf ↗</Link>
-        </div>
-        <div className="creds-line">
-          {topIssuers.map((t) => <Link key={t.n} href="/certifications">{t.n}<b>{t.c}</b> ↗</Link>)}
+          <Lab />
         </div>
       </section>
 
-    </div>
+      <section className="sec wrap" aria-labelledby="exp-h">
+        <div className="sec-top">
+          <h2 id="exp-h">Working while studying</h2>
+          <p>Three roles alongside my degree. Right now I’m at {job.company}, testing RL environments.</p>
+        </div>
+        <Timeline />
+        <dl className="verbs">
+          {job.points.map((p) => <div key={p.lead}><dt>{p.lead}</dt><dd>{p.body}</dd></div>)}
+        </dl>
+        <Src>{job.src}</Src>
+        <p className="more"><Link href="/work">All experience and education</Link></p>
+      </section>
+
+      <section className="sec wrap" aria-labelledby="skills-h">
+        <div className="sec-top">
+          <h2 id="skills-h">What I work with</h2>
+          <p>Pick an underlined skill to see where I’ve used it.</p>
+        </div>
+        <SkillMap />
+        <Src>Resume, Technical Skills</Src>
+      </section>
+
+      {posts.length > 0 && (
+        <section className="sec wrap" aria-labelledby="writing-h">
+          <div className="sec-top">
+            <h2 id="writing-h">Recently written</h2>
+            <p>I write up what I build and test. <Link href="/blog">All posts</Link></p>
+          </div>
+          <ul className="recent">
+            {posts.map((p) => <li key={p.link}><a href={p.link} target="_blank" rel="noreferrer"><h3>{p.title}</h3><p>{postDate(p.date)}, {p.mins} min read</p></a></li>)}
+          </ul>
+        </section>
+      )}
+
+      <section className="about" aria-labelledby="about-h">
+        <div className="wrap about-in">
+          <Image src="/images/hero.webp" alt="Prakarsh at his desk, giving two thumbs up behind an office mug" width={768} height={960} sizes="(max-width: 860px) 100vw, 40vw" />
+          <div>
+            <h2 id="about-h" className="sr">About</h2>
+            <blockquote>{quote}</blockquote>
+            <p>{education.short}, {education.school}, {education.years}. CGPA {education.cgpa}.</p>
+            <Src>{education.src}</Src>
+            <p className="more"><Link href="/certifications">Certifications</Link> <Link href="/off-hours">What I do off hours</Link></p>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

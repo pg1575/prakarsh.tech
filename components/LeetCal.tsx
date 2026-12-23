@@ -19,19 +19,18 @@ export default function LeetCal({ years }: { years: Y[] }) {
   const offset = start.getUTCDay();
   return (
     <>
-      <div className="shelf-bar" style={{ marginBottom: 14 }}>
-        <p className="label">{subs} submissions · {y.active} active days · {y.year}</p>
-        <div className="year-tabs">
+      <div className="shelf-bar">
+        <p>{subs} submissions on {y.active} days in {y.year}</p>
+        <div className="seg" role="group" aria-label="Year">
           {years.map((x) => <button key={x.year} aria-pressed={x.year === sel} onClick={() => setSel(x.year)}>{x.year}</button>)}
         </div>
       </div>
-      <div className="heat" role="img" aria-label={`${subs} LeetCode submissions in ${y.year}`}>
+      <div className="heat" tabIndex={0} role="img" aria-label={`${subs} LeetCode submissions in ${y.year}`}>
         <div className="heat-grid">
           {Array.from({ length: offset }).map((_, i) => <i key={`p${i}`} style={{ visibility: "hidden" }} />)}
           {days.map((x) => <i key={x.d} data-l={lvl(x.n)} title={`${x.n} submissions on ${x.d}`} />)}
         </div>
       </div>
-      <div className="legend" aria-hidden>less<span className="gap" /><i style={{ background: "#1f1f1f" }} /><i style={{ background: "#2e1450" }} /><i style={{ background: "#4a1885" }} /><i style={{ background: "#6d1ac4" }} /><i style={{ background: "#8e1cff" }} /><span className="gap" />more</div>
     </>
   );
 }

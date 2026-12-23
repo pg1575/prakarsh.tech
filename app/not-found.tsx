@@ -1,11 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import Head from "@/components/Head";
+import Fracture from "@/components/Fracture";
+export const metadata: Metadata = { title: "Page not found" };
 export default function NotFound() {
   return (
-    <div className="gutter" style={{ paddingBottom: 80 }}>
-      <Head label="404" title="Not in the replay buffer." lede="This page doesn’t exist. The agent explored, found nothing, and got a reward of zero.">
-        <div style={{ marginTop: 28 }}><Link className="btn btn-primary" href="/">Go home</Link></div>
-      </Head>
-    </div>
+    <section className="hero lost"><div className="wrap">
+      <h1><span className="sr">Page not found</span><span className="lost-type" aria-hidden><Fracture word="404" /></span></h1>
+      <div className="hero-foot"><p>You found a broken link. That’s my job, but thank you.</p><div className="hero-cta"><Link className="btn" href="/">Go home</Link><Link className="btn line" href="/projects">See the projects</Link></div></div>
+    </div></section>
   );
 }
