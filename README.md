@@ -28,6 +28,7 @@ Then install, check, commit and push. See [SWITCHING.md](SWITCHING.md) for the e
 |---|---|
 | Roles, education, projects, skills, links | `content/site.ts` |
 | Certifications | `content/certs.ts` |
+| Which posts belong to which project | `content/posts.ts` |
 | Photos, hardware, reading list, now playing | `content/extra.ts` |
 | Playlist | run `node scripts/sync-playlist.mjs` |
 | Colours, spacing, type | the variables at the top of `app/globals.css` |
@@ -52,7 +53,7 @@ Add an entry to `projects` in `content/site.ts`. Its page, share image, sitemap 
 
 - **The headline breaks.** Click "breaks" on the home page. `components/Headline.tsx`
 - **The game is honest.** It uses a hand-written rule, not the trained agent, and says so. Runs are seeded, so every failure can be replayed or shared as a link. `components/Lab.tsx`
-- **Live data** comes from GitHub, LeetCode and Medium and refreshes every six hours. If a service is down, its section shows a link instead.
+- **Live data** comes from GitHub, LeetCode and Medium and refreshes every six hours. If GitHub or LeetCode is down, its section shows a link instead. If Medium refuses, which it often does during a build, the posts in `content/posts.ts` are shown and the feed is tried again every 15 minutes.
 - **Visitor counter** (optional): set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in Vercel. Without them the footer leaves it out.
 - **Main address:** `prakarsh.tech` redirects to `www.prakarsh.tech`, so `site.url` uses `www`. If you change the primary domain in Vercel, change it there too.
 

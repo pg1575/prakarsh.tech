@@ -79,7 +79,7 @@ The six on the resume come first. The other 25 were already on the site, mirrore
 
 ## Live data
 
-GitHub contributions, LeetCode totals and Medium posts are fetched from those services. If one is down, its section shows a link instead of a number.
+GitHub contributions, LeetCode totals and Medium posts are fetched from those services. `content/posts.ts` holds the posts in the Medium feed on 24 December 2026, with their real titles, dates and links. It fills in when Medium doesn't answer, and links posts to projects.
 
 ## Removed because the resume doesn't support it
 

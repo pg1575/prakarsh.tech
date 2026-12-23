@@ -28,7 +28,7 @@
 | Replays | A pilot run and a human run | Same pipe, same count |
 | Crash links | Three crashes opened in Chrome and Firefox, plus three junk links | Identical crashes. Junk ignored |
 | Skill map, certificate search, playlist paging, copy address | Used as a visitor would | All work |
-| Outside services down | Built and ran with GitHub, LeetCode and Medium blocked | Each section becomes a link, or leaves itself out |
+| Outside services down | Built and ran with GitHub, LeetCode and Medium blocked | GitHub and LeetCode become links. Posts come from a known list |
 | Crashing page, wrong address | A page made to crash, and a missing one | Both show the site's own page with a way out |
 | JavaScript off | Home page | All content readable. Only the game is missing |
 | Previous site | Switched back, built, ran, returned | Works both ways, with no leftover changes |
@@ -85,6 +85,20 @@ No layout shift on any page. The largest paint on Projects and Experience is 0.1
 2. **One unexplained error.** Firefox logged a React hydration error once in more than 1,000 page loads. It couldn't be reproduced and nothing looked wrong. React recovers from it by itself.
 3. **Resume preview.** It's an image, so it has to be remade when the PDF changes. The README has the command.
 4. **No content security policy.** Worth adding, but it needs care with Next.js inline scripts.
+
+## Live site
+
+Checked at https://www.prakarsh.tech after the first release (`0ba7bb3`).
+
+| Tested | Result |
+|---|---|
+| All 16 pages, their share images and canonical addresses | Pass |
+| Resume PDF, clip, music, icons, sitemap, plain-text version | Pass |
+| 28 interaction checks and 10 headline checks, run against production | Pass |
+| Redirect from `prakarsh.tech` to `www` | Keeps the page address |
+| `previous-site/` | Not reachable by visitors |
+| GitHub and LeetCode figures | Showing |
+| Medium posts | **Failed.** Medium refused Vercel's request during the build, so Writing was empty. Fixed in the next release with a known list and a retry every 15 minutes |
 
 ## Not tested
 

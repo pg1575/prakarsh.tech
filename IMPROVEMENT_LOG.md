@@ -4,7 +4,7 @@
 
 ## How the work was really done
 
-The brief asked for 100 iterations, each with its own build and test. That isn't exactly what happened, so here is what did. The work was done in **eight rounds**. In each one a set of changes was built, rendered, looked at, tested and fixed. The first round was by far the largest. After it, most entries below began as a problem seen in a screenshot or a failed test.
+The brief asked for 100 iterations, each with its own build and test. That isn't exactly what happened, so here is what did. The work was done in **nine rounds**. In each one a set of changes was built, rendered, looked at, tested and fixed. The first round was by far the largest. After it, most entries below began as a problem seen in a screenshot or a failed test.
 
 So these are 100 distinct improvements, not 100 separate build cycles. Small tweaks aren't counted.
 
@@ -17,7 +17,8 @@ So these are 100 distinct improvements, not 100 separate build cycles. Small twe
 | E | `e9ae09e` | Sources, dark theme |
 | F | `d768a12` | Lighthouse on ten pages, sharing, crash links |
 | G | `8ab812b` | Print |
-| H | the commit with this file | High contrast, focus, documents |
+| H | `0ba7bb3` | High contrast, focus, security, documents. First release |
+| I | the commit with this file | Fixes from checking the live site |
 
 ### Directions considered
 
@@ -44,6 +45,7 @@ The brief asked for a gate after every ten iterations. These are the gates that 
 | 11 | Metadata on every page, production file trace | Share images missing on ten pages, and about to fail on five more |
 | 12 | High contrast, focus, print | Invisible sliders, weak focus ring, missing timeline bars |
 | 13 | Fresh clone, clean install, everything again | A critical security advisory in Next.js; a slow clock on every page |
+| 14 | The live site | Medium refusing the build server, which left Writing empty |
 
 ### Names used under "Tested"
 
@@ -695,16 +697,16 @@ The rest are described in [PORTFOLIO_QA_REPORT.md](PORTFOLIO_QA_REPORT.md).
 - **Result:** Always up to date.
 - **Limits:** None.
 
-### 57. Recent writing on the home page
+### 57. Writing brought to the front
 
-- **Round:** A
-- **Problem:** Nine posts, several about these very projects, were invisible from home.
-- **Solution:** Show the newest three.
-- **Implementation:** Read from Medium. The section leaves itself out if Medium doesn't answer.
-- **Files:** `app/page.tsx`, `components/MediumFeed.tsx`
-- **Tested:** Tested with a stand-in feed, because Medium blocks the test machine.
-- **Result:** Proof that he can explain his work.
-- **Limits:** The live feed is checked after deployment.
+- **Round:** A, I
+- **Problem:** Nine posts, seven of them about these very projects, were invisible from the home page and from the projects.
+- **Solution:** Show the newest three, and link each project to its own posts.
+- **Implementation:** Read from Medium and retried every 15 minutes, with a known list for when Medium refuses. The first check of the live site found that Medium had refused the build, which left Writing empty.
+- **Files:** `lib/posts.ts`, `content/posts.ts`, `components/PostList.tsx`, `components/MediumFeed.tsx`, `app/page.tsx`, `app/projects/[slug]/page.tsx`
+- **Tested:** Built with Medium refusing: every post still shown; live check.
+- **Result:** Proof that he can explain his work, next to the work.
+- **Limits:** The known list is updated by hand.
 
 
 ---
@@ -1148,10 +1150,10 @@ The rest are described in [PORTFOLIO_QA_REPORT.md](PORTFOLIO_QA_REPORT.md).
 - **Round:** D
 - **Problem:** Nobody had checked what happens when GitHub, LeetCode or Medium is down.
 - **Solution:** Try it.
-- **Implementation:** Spacing fixed, and clearer words when posts can't load.
+- **Implementation:** Spacing fixed, and a known list of posts for when Medium is out.
 - **Files:** `components/LeetCode.tsx`, `components/GitHubHeatmap.tsx`, `components/MediumFeed.tsx`
 - **Tested:** Outage test: built and ran with every outside service blocked.
-- **Result:** Each section becomes a link.
+- **Result:** GitHub and LeetCode become links, and posts still show.
 - **Limits:** None.
 
 ### 96. An error page

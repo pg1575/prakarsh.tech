@@ -7,10 +7,11 @@ import Src from "@/components/Src";
 import Timeline from "@/components/Timeline";
 import { SourcesToggle } from "@/components/Toggles";
 import Visual from "@/components/Visual";
-import { loadPosts, postDate } from "@/components/MediumFeed";
+import PostList from "@/components/PostList";
 import { education, experience, projects, quote, site } from "@/content/site";
+import { loadPosts } from "@/lib/posts";
 
-export const revalidate = 21600;
+export const revalidate = 900;
 
 export default async function Home() {
   const posts = (await loadPosts(site.medium)).slice(0, 3);
@@ -91,17 +92,13 @@ export default async function Home() {
         <Src repo={projects.find((p) => p.slug === "mindscope")!.repo}>Resume, Technical Skills. Some MindScope tools: repository README</Src>
       </section>
 
-      {posts.length > 0 && (
-        <section className="sec wrap" aria-labelledby="writing-h">
-          <div className="sec-top">
-            <h2 id="writing-h">Recently written</h2>
-            <p>I write up what I build and test. <Link href="/blog">All posts</Link></p>
-          </div>
-          <ul className="recent">
-            {posts.map((p) => <li key={p.link}><a href={p.link} target="_blank" rel="noreferrer"><h3>{p.title}</h3><p>{postDate(p.date)}, {p.mins} min read</p></a></li>)}
-          </ul>
-        </section>
-      )}
+      <section className="sec wrap" aria-labelledby="writing-h">
+        <div className="sec-top">
+          <h2 id="writing-h">Recently written</h2>
+          <p>I write up what I build and test. <Link href="/blog">All posts</Link></p>
+        </div>
+        <PostList posts={posts} />
+      </section>
 
       <section className="about" aria-labelledby="about-h">
         <div className="wrap about-in">

@@ -3,8 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Loop from "@/components/Loop";
+import PostList from "@/components/PostList";
 import Src from "@/components/Src";
 import Visual from "@/components/Visual";
+import { knownPosts } from "@/content/posts";
 import { projects, site } from "@/content/site";
 import { meta } from "@/lib/meta";
 
@@ -24,6 +26,7 @@ export default async function ProjectPage({ params }: P) {
   const i = projects.findIndex((x) => x.slug === slug);
   if (i < 0) notFound();
   const p = projects[i], next = projects[(i + 1) % projects.length];
+  const written = knownPosts.filter((x) => x.project === p.slug);
   const ld = { "@context": "https://schema.org", "@type": p.repo ? "SoftwareSourceCode" : "CreativeWork", name: p.fullTitle ?? p.title, description: p.line, url: `${site.url}/projects/${p.slug}`, author: { "@type": "Person", name: site.name, url: site.url }, dateCreated: p.year, ...(p.repo && { codeRepository: p.repo }) };
   const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "Projects", item: `${site.url}/projects` },
@@ -69,6 +72,9 @@ export default async function ProjectPage({ params }: P) {
             </figure>
           ))}
         </section>
+      )}
+      {written.length > 0 && (
+        <section className="wrap written" aria-labelledby="written-h"><h2 id="written-h">I wrote about this</h2><PostList posts={written} /></section>
       )}
       <nav className="next" aria-label="Next project"><Link className="wrap" href={`/projects/${next.slug}`}><span>Next</span><b>{next.title}</b></Link></nav>
     </article>

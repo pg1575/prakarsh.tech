@@ -9,7 +9,7 @@ import { education, experience, site } from "@/content/site";
 import { meta } from "@/lib/meta";
 
 export const metadata = meta("/work", "Experience", "QA intern on reinforcement learning at Arcfront. Finance operations at Climetrix. Managed Network Expert at Chegg. B.Tech at Bennett University.");
-export const revalidate = 21600;
+export const revalidate = 900;
 
 export default function WorkPage() {
   return (
