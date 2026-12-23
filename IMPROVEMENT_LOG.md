@@ -33,7 +33,7 @@ The brief asked for a gate after every ten iterations. These are the gates that 
 |---|---|---|
 | 1 | Home at three sizes | Headline lines uneven, "breaks" unreadable, timeline animating through wrong dates |
 | 2 | 16 pages on desktop and mobile | Black bars on the clip, a cut-off diagram, two phrases beyond the resume |
-| 3 | 28 interaction checks, overflow at nine widths, dark theme | Header button wrapping |
+| 3 | Interaction checks, overflow at nine widths, dark theme | Header button wrapping |
 | 4 | Accessibility scan, replay | A skipped heading level |
 | 5 | Lighthouse against the old site | Home had become slower than before |
 | 6 | Switching to the old site and back | Nothing |
@@ -43,6 +43,7 @@ The brief asked for a gate after every ten iterations. These are the gates that 
 | 10 | Text at 150% and 200% | Menu button off the screen on phones |
 | 11 | Metadata on every page, production file trace | Share images missing on ten pages, and about to fail on five more |
 | 12 | High contrast, focus, print | Invisible sliders, weak focus ring, missing timeline bars |
+| 13 | Fresh clone, clean install, everything again | A critical security advisory in Next.js; a slow clock on every page |
 
 ### Names used under "Tested"
 
@@ -666,24 +667,13 @@ The rest are described in [PORTFOLIO_QA_REPORT.md](PORTFOLIO_QA_REPORT.md).
 - **Round:** A
 - **Problem:** A visitor had to take every claim on trust.
 - **Solution:** Let them check.
-- **Implementation:** A switch that prints the evidence under each claim.
+- **Implementation:** A switch that prints the evidence under each claim. It is remembered from page to page, and every switch on a page stays in step.
 - **Files:** `components/Src.tsx`, `components/Toggles.tsx`
-- **Tested:** Interaction suite: hidden, shown.
+- **Tested:** Interaction suite: hidden, shown, persists, in sync.
 - **Result:** Honesty becomes a feature.
 - **Limits:** Off by default, so some will miss it.
 
-### 55. The switch remembers
-
-- **Round:** A
-- **Problem:** Turning it on for each page would be tiresome.
-- **Solution:** Keep it on.
-- **Implementation:** Saved, applied before paint, and shared by every switch on the page.
-- **Files:** `components/Toggles.tsx`
-- **Tested:** Interaction suite: persists, stays in sync.
-- **Result:** Check a whole site in one click.
-- **Limits:** None.
-
-### 56. A 404 that helps
+### 55. A 404 that helps
 
 - **Round:** A
 - **Problem:** A joke and one link.
@@ -694,7 +684,7 @@ The rest are described in [PORTFOLIO_QA_REPORT.md](PORTFOLIO_QA_REPORT.md).
 - **Result:** On brand and useful.
 - **Limits:** None.
 
-### 57. Plain-text version
+### 56. Plain-text version
 
 - **Round:** A, F
 - **Problem:** "Agent view" hid the page and covered only the home page.
@@ -705,7 +695,7 @@ The rest are described in [PORTFOLIO_QA_REPORT.md](PORTFOLIO_QA_REPORT.md).
 - **Result:** Always up to date.
 - **Limits:** None.
 
-### 58. Recent writing on the home page
+### 57. Recent writing on the home page
 
 - **Round:** A
 - **Problem:** Nine posts, several about these very projects, were invisible from home.
@@ -721,7 +711,7 @@ The rest are described in [PORTFOLIO_QA_REPORT.md](PORTFOLIO_QA_REPORT.md).
 
 ## Problems found by looking at the result
 
-### 59. Misleading animation removed
+### 58. Misleading animation removed
 
 - **Round:** A
 - **Problem:** Timeline bars grew as you scrolled, so mid-scroll they showed the wrong dates.
@@ -732,7 +722,7 @@ The rest are described in [PORTFOLIO_QA_REPORT.md](PORTFOLIO_QA_REPORT.md).
 - **Result:** Bars are always right.
 - **Limits:** None.
 
-### 60. Exact replays
+### 59. Exact replays
 
 - **Round:** A
 - **Problem:** The log printed a seed that nobody could use.
@@ -743,7 +733,7 @@ The rest are described in [PORTFOLIO_QA_REPORT.md](PORTFOLIO_QA_REPORT.md).
 - **Result:** A bug report you can press play on.
 - **Limits:** Resets on reload.
 
-### 61. Header fits at every width
+### 60. Header fits at every width
 
 - **Round:** A, C
 - **Problem:** "Email me" wrapped onto two lines on small laptops.
@@ -759,18 +749,18 @@ The rest are described in [PORTFOLIO_QA_REPORT.md](PORTFOLIO_QA_REPORT.md).
 
 ## Speed
 
-### 62. The game loads only when needed
+### 61. The game loads only when needed
 
 - **Round:** B
 - **Problem:** Its code ran on every visit and pushed home from 89 to 82 in Lighthouse.
 - **Solution:** Load it when a visitor gets close.
 - **Implementation:** Split out and fetched 800 px before it's visible.
 - **Files:** `components/LabLoader.tsx`
-- **Tested:** Lighthouse, five runs each.
-- **Result:** Median 99, against 90 for the old site on the same machine at the time.
-- **Limits:** Slightly lower now; see the QA report.
+- **Tested:** Lighthouse, five alternating runs of the old and new site.
+- **Result:** Home scores 98, against 89 for the old site.
+- **Limits:** None.
 
-### 63. Off-screen sections wait
+### 62. Off-screen sections wait
 
 - **Round:** B
 - **Problem:** The browser laid out the whole long page at once.
@@ -778,8 +768,19 @@ The rest are described in [PORTFOLIO_QA_REPORT.md](PORTFOLIO_QA_REPORT.md).
 - **Implementation:** content-visibility on the sections below the fold.
 - **Files:** `app/globals.css`
 - **Tested:** Lighthouse; anchor test.
-- **Result:** Blocking time fell from 760 to 110 ms in the same change as the last item.
+- **Result:** With the last item, blocking time fell from 760 ms to 177 ms in the final build.
 - **Limits:** Older browsers simply ignore it.
+
+### 63. A 110 ms clock
+
+- **Round:** H
+- **Problem:** The footer's Bengaluru time took about 110 ms on a slow phone, on every page, because it loaded the browser's time-zone data.
+- **Solution:** India has one fixed offset, so add it.
+- **Implementation:** Plain arithmetic instead of a formatter.
+- **Files:** `components/Clock.tsx`
+- **Tested:** CPU profile; 20,000 random dates compared with the time-zone database, no differences.
+- **Result:** Free.
+- **Limits:** Would need a formatter again for a place with daylight saving.
 
 ### 64. One dependency fewer
 
@@ -874,16 +875,16 @@ The rest are described in [PORTFOLIO_QA_REPORT.md](PORTFOLIO_QA_REPORT.md).
 - **Result:** 16 of 16 correct.
 - **Limits:** None.
 
-### 72. Security headers
+### 72. A critical security hole closed
 
-- **Round:** B
-- **Problem:** None were set.
-- **Solution:** Add the safe basics.
-- **Implementation:** No content sniffing, a referrer policy, no framing by other sites, no framework header.
-- **Files:** `next.config.mjs`
-- **Tested:** Read from the response.
-- **Result:** Present on every page.
-- **Limits:** No content security policy yet.
+- **Round:** B, H
+- **Problem:** The live site ran a version of Next.js with a critical remote-code advisory, and set no security headers.
+- **Solution:** Patch it, and add the safe basics.
+- **Implementation:** Next.js 15.5.27 to 15.5.31, in the previous site too, so switching back is safe. Headers against content sniffing and framing, and a referrer policy.
+- **Files:** `package.json`, `previous-site/package.json`, `next.config.mjs`
+- **Tested:** npm audit; both sites rebuilt; every suite rerun; headers read from the response.
+- **Result:** No critical advisories.
+- **Limits:** One build-time advisory remains in PostCSS, which Next.js 15 pins. Visitors can't reach it. No content security policy yet.
 
 ### 73. A new icon
 

@@ -25,6 +25,6 @@ git add -A && git commit -m "Switch to the new site" && git push
 ## Good to know
 
 - Nothing is deleted. The script only moves files, and it refuses to run while you have uncommitted changes.
-- `previous-site/` is an exact copy of commit `5730df6`, the last version before the redesign, except for one line in its `tsconfig.json` that keeps the two versions from checking each other's code.
+- `previous-site/` is a copy of commit `5730df6`, the last version before the redesign. Two things differ: one line in its `tsconfig.json`, which keeps the two versions from checking each other's code, and Next.js, updated from 15.5.27 to 15.5.31 to close a critical security hole. The design and content are untouched.
 - Both folders are complete projects. To look at the old site without switching: `cd previous-site`, then `npm install` and `npm run dev`.
 - The folder that isn't active is never served to visitors.

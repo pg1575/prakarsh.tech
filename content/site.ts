@@ -12,7 +12,6 @@ export const site = {
   description:
     "Prakarsh Goel is a QA intern on reinforcement learning at Arcfront and a Computer Science (Data Science) student at Bennett University. Projects in RL, scam detection and forecasting.",
   city: "Bengaluru, India",
-  timezone: "Asia/Kolkata",
   email: "prakarshgoel1575@gmail.com",
   resume: "/resume.pdf",
   github: "pg1575",
