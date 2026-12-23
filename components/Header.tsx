@@ -29,7 +29,7 @@ export default function Header() {
     document.body.style.overflow = "hidden";
     panel.current?.querySelector("a")?.focus();
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); btn.current?.focus(); } };
-    const mq = matchMedia("(min-width: 941px)");
+    const mq = matchMedia("(min-width: 58.8125em)");
     const wide = () => mq.matches && setOpen(false);
     addEventListener("keydown", key);
     mq.addEventListener("change", wide);

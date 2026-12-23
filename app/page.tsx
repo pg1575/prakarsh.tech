@@ -44,7 +44,7 @@ export default async function Home() {
       <section className="sec wrap" id="projects" aria-labelledby="projects-h">
         <div className="sec-top">
           <h2 id="projects-h">Things I built</h2>
-          <p>Two research papers under review and three projects. Every claim on this site comes from my resume or a public repository. <SourcesToggle /></p>
+          <p>Two research papers under review and three projects. Every claim about my work comes from my resume or a public repository. <SourcesToggle /></p>
         </div>
         <div className="spreads">
           {projects.map((p) => (
@@ -93,7 +93,7 @@ export default async function Home() {
           <p>Pick an underlined skill to see where I’ve used it.</p>
         </div>
         <SkillMap />
-        <Src>Resume, Technical Skills</Src>
+        <Src>Resume, Technical Skills. Some MindScope tools: repository README</Src>
       </section>
 
       {posts.length > 0 && (

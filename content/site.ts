@@ -136,12 +136,12 @@ export const projects: Project[] = [
     year: "2026",
     area: "Reinforcement learning",
     line: "An agent that learned Flappy Bird, fell apart when the pipes sped up, and was rebuilt to handle it.",
-    role: "Design, training, engine and tests",
+    role: "Rebuilt the agent, the engine and the tests",
     stack: ["Python", "PyTorch", "Gymnasium", "NumPy", "Pygame", "pytest", "GitHub Actions"],
     figure: { value: "1,000", label: "pipes, the test cap, reached in every unseen-seed game on Easy and Normal" },
     results: [
       { value: "20 of 20", label: "games reach the 1,000-pipe cap on Easy, and again on Normal, using seeds the agent never saw" },
-      { value: "848", label: "average pipes on Hard, up from 113–460 before domain randomisation" },
+      { value: "848", label: "average pipes on Hard, up from 113–460 before the speed input and domain randomisation" },
       { value: "51", label: "pytest tests, run by GitHub Actions" },
       { value: "12×", label: "faster training after a thread fix" },
     ],
@@ -166,8 +166,8 @@ export const projects: Project[] = [
       },
       {
         heading: "The engine",
-        body: ["The game engine is separate from the graphics and simulates about one million frames a second, which is what makes this much testing practical."],
-        src: "Resume, Projects: FlappyBird RL",
+        body: ["The game engine is separate from the graphics and simulates about one million frames a second. All 51 tests run in GitHub Actions on every push."],
+        src: "Resume, Projects: FlappyBird RL. CI trigger: repository workflow",
       },
     ],
     repo: "https://github.com/pg1575/flappy-bird",
@@ -204,7 +204,7 @@ export const projects: Project[] = [
       },
       {
         heading: "How it is built",
-        body: ["The reported results come from a Dual-Head Shared-Encoder: one encoder feeding two output heads. Retrieval-augmented generation (RAG) supplies the guidance."],
+        body: ["The reported results come from a Dual-Head Shared-Encoder: one encoder feeding two output heads. The framework pairs it with retrieval-augmented generation (RAG)."],
         src: "Resume, Research Experience: ScamShield AI",
       },
     ],
@@ -303,8 +303,8 @@ export const projects: Project[] = [
   },
 ];
 
-// Exactly the resume's Technical Skills section. `where` lists places the resume
-// (or the project stack on it) shows the skill in use; empty means "listed only".
+// Exactly the resume's Technical Skills section. `where` lists places the resume, or a project's
+// public repository, shows the skill in use. Skills without it are listed as plain text.
 type Skill = { name: string; where?: string[] };
 export const skills: { group: string; items: Skill[] }[] = [
   {
@@ -322,7 +322,7 @@ export const skills: { group: string; items: Skill[] }[] = [
       { name: "Statistics", where: ["chegg"] },
       { name: "Hypothesis Testing" },
       { name: "Regression" },
-      { name: "EDA" },
+      { name: "EDA", where: ["mindscope"] },
       { name: "Predictive Modeling", where: ["groundwater-forecasting"] },
       { name: "Time Series Forecasting", where: ["groundwater-forecasting"] },
     ],
@@ -356,9 +356,9 @@ export const skills: { group: string; items: Skill[] }[] = [
       { name: "PyTorch", where: ["flappybird-rl"] },
       { name: "Gymnasium", where: ["flappybird-rl"] },
       { name: "Pandas", where: ["mindscope"] },
-      { name: "NumPy", where: ["flappybird-rl"] },
+      { name: "NumPy", where: ["flappybird-rl", "mindscope"] },
       { name: "SciPy" },
-      { name: "Matplotlib" },
+      { name: "Matplotlib", where: ["mindscope"] },
       { name: "Seaborn" },
       { name: "Next.js", where: ["mindscope"] },
       { name: "Docker", where: ["arcfront"] },
