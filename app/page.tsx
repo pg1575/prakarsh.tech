@@ -52,7 +52,7 @@ export default async function Home() {
                 <p>{p.line}</p>
                 {p.hook && <p className="hook">{p.hook}</p>}
                 {p.figure && <p className="figure"><b>{p.figure.value}</b> {p.figure.label}</p>}
-                <Src>{p.src}</Src>
+                <Src repo={p.repo}>{p.src}</Src>
               </div>
             </article>
           ))}
@@ -88,7 +88,7 @@ export default async function Home() {
           <p>Pick an underlined skill to see where I’ve used it.</p>
         </div>
         <SkillMap />
-        <Src>Resume, Technical Skills. Some MindScope tools: repository README</Src>
+        <Src repo={projects.find((p) => p.slug === "mindscope")!.repo}>Resume, Technical Skills. Some MindScope tools: repository README</Src>
       </section>
 
       {posts.length > 0 && (

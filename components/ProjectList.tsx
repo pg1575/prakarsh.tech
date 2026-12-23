@@ -20,7 +20,7 @@ export default function ProjectList() {
               <span className="index-meta">{p.kind}, {p.year}{p.status && <>. {p.status}</>}</span>
             </Link>
             <div className="index-peek" aria-hidden inert><Visual p={p} still /></div>
-            <Src>{p.src}</Src>
+            <Src repo={p.repo}>{p.src}</Src>
           </li>
         ))}
       </ol>

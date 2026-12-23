@@ -75,6 +75,7 @@ h2 { font-size: clamp(min(2.4rem, 12vw), 6vw, 5.25rem); }
 
 /* sources */
 .src { display: none; width: fit-content; margin-top: .75rem; padding: .25rem .6rem; background: var(--orange); color: #170f26; font-size: .8125rem; line-height: 1.4; font-weight: 550; }
+.src a { text-underline-offset: .15em; } .src a:hover { text-decoration-thickness: 2px; } .src :focus-visible { outline-color: #170f26; }
 [data-sources="on"] .src { display: block; animation: stamp .35s var(--ease); }
 @keyframes stamp { from { transform: translateX(-.6rem) rotate(-1.5deg); } }
 .src-toggle { padding: .35rem 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }

@@ -50,12 +50,12 @@ export default async function ProjectPage({ params }: P) {
       {p.results && (
         <section className="wrap results" aria-label="Results">
           <dl>{p.results.map((r) => <div key={r.label}><dt>{r.value}</dt><dd>{r.label}</dd></div>)}</dl>
-          <Src>{p.src}</Src>
+          <Src repo={p.repo}>{p.src}</Src>
         </section>
       )}
       <div className="wrap case-body">
         {p.sections.map((s) => (
-          <section key={s.heading}><h2>{s.heading}</h2><div>{s.body.map((b) => <p key={b}>{b}</p>)}<Src>{s.src}</Src></div></section>
+          <section key={s.heading}><h2>{s.heading}</h2><div>{s.body.map((b) => <p key={b}>{b}</p>)}<Src repo={p.repo}>{s.src}</Src></div></section>
         ))}
       </div>
       {p.slug === "flappybird-rl" && <p className="wrap more"><Link href="/#lab">Try breaking a smaller version on the home page</Link></p>}
