@@ -13,7 +13,7 @@
   --field: #5710cc;        /* large violet areas */
   --on-field: #f3eeff;
   --orange: #ff6a2b;
-  --alarm: #b23a00;        /* orange as small text */
+  --focus: var(--violet);
   --night: #170f26;        /* always-dark blocks */
   --night-raise: #251838;
   --on-night: #efebf7;
@@ -27,10 +27,10 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #130c1f; --raise: #1d1330; --ink: #efebf7; --soft: #b9afd0; --rule: #3b2d55; --violet: #b995ff; --field: #4d0fb5; --alarm: #ff8a57; --night: #0b0613; --night-raise: #1d1330; color-scheme: dark;
+  --bg: #130c1f; --raise: #1d1330; --ink: #efebf7; --soft: #b9afd0; --rule: #3b2d55; --violet: #b995ff; --field: #4d0fb5; --night: #0b0613; --night-raise: #1d1330; color-scheme: dark;
 } }
 :root[data-theme="dark"] {
-  --bg: #130c1f; --raise: #1d1330; --ink: #efebf7; --soft: #b9afd0; --rule: #3b2d55; --violet: #b995ff; --field: #4d0fb5; --alarm: #ff8a57; --night: #0b0613; --night-raise: #1d1330; color-scheme: dark;
+  --bg: #130c1f; --raise: #1d1330; --ink: #efebf7; --soft: #b9afd0; --rule: #3b2d55; --violet: #b995ff; --field: #4d0fb5; --night: #0b0613; --night-raise: #1d1330; color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -44,7 +44,9 @@ img, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
-:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+/* the ring colour changes with the surface, so it always has at least 3:1 contrast */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.hero, .case-top, .menu, .lab-sec, .foot { --focus: var(--on-field); } .contact, .src { --focus: #170f26; }
 main:focus { outline: none; }
 ::selection { background: var(--orange); color: #170f26; }
 .wrap { width: 100%; max-width: 92rem; margin-inline: auto; padding-inline: var(--pad); }
@@ -75,7 +77,7 @@ h2 { font-size: clamp(min(2.4rem, 12vw), 6vw, 5.25rem); }
 
 /* sources */
 .src { display: none; width: fit-content; margin-top: .75rem; padding: .25rem .6rem; background: var(--orange); color: #170f26; font-size: .8125rem; line-height: 1.4; font-weight: 550; }
-.src a { text-underline-offset: .15em; } .src a:hover { text-decoration-thickness: 2px; } .src :focus-visible { outline-color: #170f26; }
+.src a { text-underline-offset: .15em; } .src a:focus-visible { outline-width: 2px; outline-offset: 1px; } .src a:hover { text-decoration-thickness: 2px; }
 [data-sources="on"] .src { display: block; animation: stamp .35s var(--ease); }
 @keyframes stamp { from { transform: translateX(-.6rem) rotate(-1.5deg); } }
 .src-toggle { padding: .35rem 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
@@ -200,7 +202,7 @@ h2 { font-size: clamp(min(2.4rem, 12vw), 6vw, 5.25rem); }
 @media (max-width: 62.5em) { .lab-wait { min-height: 52rem; } }
 .lab-stage { position: relative; min-width: 0; }
 .lab canvas { display: block; width: 100%; aspect-ratio: 960 / 400; background: #1d1330; touch-action: manipulation; }
-.lab canvas:focus { outline: 3px solid var(--orange); }
+.lab canvas:focus { outline: 3px solid var(--on-night); }
 .lab-score { position: absolute; left: 1rem; top: .75rem; font-weight: 600; pointer-events: none; }
 .lab-score b { font-size: 2rem; font-weight: 750; font-variant-numeric: tabular-nums; } .lab-score span { margin-left: .9rem; font-weight: 400; color: var(--night-soft); }
 .lab-hint { position: absolute; left: 0; right: 0; bottom: .75rem; text-align: center; font-weight: 600; pointer-events: none; }
@@ -209,11 +211,14 @@ h2 { font-size: clamp(min(2.4rem, 12vw), 6vw, 5.25rem); }
 .lab-presets button { min-height: 44px; border: 0; background: var(--night-raise); font-weight: 600; } .lab-presets button:hover { background: #3a2758; }
 .lab-presets button[aria-pressed="true"] { background: var(--on-night); color: #170f26; }
 .lab label { display: grid; grid-template-columns: 1fr auto; font-weight: 550; } .lab output { font-variant-numeric: tabular-nums; }
-.lab input { grid-column: 1 / -1; width: 100%; height: 32px; margin: 0; background: none; appearance: none; -webkit-appearance: none; cursor: pointer; }
-.lab input::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(var(--orange), var(--orange)) 0 / var(--at) 100% no-repeat, #5b4a7a; }
-.lab input::-moz-range-track { height: 6px; background: #5b4a7a; } .lab input::-moz-range-progress { height: 6px; background: var(--orange); }
-.lab input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 26px; margin-top: -10px; background: var(--on-night); }
-.lab input::-moz-range-thumb { width: 14px; height: 26px; border: 0; border-radius: 0; background: var(--on-night); }
+.lab input { grid-column: 1 / -1; width: 100%; height: 32px; margin: 0; cursor: pointer; }
+@media (forced-colors: none) {
+  .lab input { background: none; appearance: none; -webkit-appearance: none; }
+  .lab input::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(var(--orange), var(--orange)) 0 / var(--at) 100% no-repeat, #7a67a3; }
+  .lab input::-moz-range-track { height: 6px; background: #7a67a3; } .lab input::-moz-range-progress { height: 6px; background: var(--orange); }
+  .lab input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 26px; margin-top: -10px; background: var(--on-night); }
+  .lab input::-moz-range-thumb { width: 14px; height: 26px; border: 0; border-radius: 0; background: var(--on-night); }
+}
 .lab-btns { display: flex; flex-wrap: wrap; gap: .6rem; } .lab-btns .btn { flex: 1; white-space: nowrap; padding-inline: 1rem; }
 .lab-log { grid-column: 1 / -1; min-height: 10.5rem; } .lab-log h3 { font-size: 1.0625rem; margin-bottom: .6rem; } .lab-log p { color: var(--night-soft); }
 .lab-log ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
@@ -267,7 +272,7 @@ h2 { font-size: clamp(min(2.4rem, 12vw), 6vw, 5.25rem); }
 /* contact and footer */
 .contact { background: var(--orange); color: #170f26; padding: clamp(5rem, 10vw, 8.5rem) 0 clamp(3rem, 6vw, 5rem); margin-top: var(--sec); clip-path: polygon(0 3.4vw, 37% .9vw, 39% 2.3vw, 74% 0, 76% 1.2vw, 100% .3vw, 100% 100%, 0 100%); }
 .about + *, main:has(> .about:last-child, > .lost) + footer .contact { margin-top: 0; }
-.contact .fracture { color: inherit; } .contact :focus-visible { outline-color: #170f26; }
+.contact .fracture { color: inherit; } 
 .contact-mail { display: inline-block; margin: 1.5rem 0 1.75rem; font-size: clamp(1.7rem, 4.6vw, 4rem); font-weight: 600; line-height: 1.1; text-decoration-thickness: 2px; overflow-wrap: anywhere; } .contact-mail:hover { text-decoration-thickness: 5px; }
 .contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; } .contact-row p { margin-left: .75rem; font-weight: 500; }
 .contact .src { background: #170f26; color: #fff; }
@@ -355,7 +360,7 @@ main:has(.next) + footer .contact { margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
-@media (forced-colors: active) { .btn, .seg button, .lab-presets button, .lab canvas, .specimen, .flow > *, .flow li, .skills-where, .tl-track i { border: 1px solid; clip-path: none; } .tl-track i { background: Highlight; forced-color-adjust: none; } }
+@media (forced-colors: active) { .btn, .seg button, .lab-presets button, .lab canvas, .specimen, .flow > *, .flow li, .skills-where, .tl-track i { border: 1px solid; clip-path: none; } .tl-track i, .tl-now { background: Highlight; forced-color-adjust: none; } button[aria-pressed="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; } }
 @media print {
   /* always the light palette, even from dark mode, and no solid blocks of ink */
   :root, :root[data-theme="dark"], :root:not([data-theme="light"]) { --bg: #fff; --raise: #f1eff7; --ink: #000; --soft: #444; --rule: #bbb; --violet: #4a0db0; color-scheme: light; }
