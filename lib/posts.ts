@@ -24,7 +24,7 @@ export async function loadPosts(user: string): Promise<Post[]> {
         date: new Date(pick(item, "pubDate")).toISOString().slice(0, 10),
         excerpt: body.split(/(?<=[.!?])\s/).slice(0, 2).join(" ").slice(0, 200),
         tags: [...item.matchAll(/<category>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/category>/g)].map((m) => m[1]).slice(0, 2),
-        mins: Math.max(1, Math.ceil(body.split(" ").length / 220)), // rounded up, as Medium does
+        mins: Math.ceil(body.split(" ").length / 265 + 0.2), // the way Medium counts: 265 words a minute, a little for the image, rounded up
       };
     });
     return posts.length ? posts : knownPosts;
