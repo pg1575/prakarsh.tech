@@ -1,0 +1,9 @@
+import MediumFeed from "@/components/MediumFeed";
+import PageTop from "@/components/PageTop";
+import { site } from "@/content/site";
+import { meta } from "@/lib/meta";
+export const metadata = meta("/blog", "Writing", "Posts by Prakarsh Goel, from Medium.");
+export const revalidate = 900;
+export default function BlogPage() {
+  return <><PageTop title="Writing"><p>Things I’d explain over chai, but in markdown.</p></PageTop><div className="wrap"><MediumFeed user={site.medium} /></div></>;
+}

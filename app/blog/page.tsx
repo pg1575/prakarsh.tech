@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
+import Head from "@/components/Head";
 import MediumFeed from "@/components/MediumFeed";
-import PageTop from "@/components/PageTop";
 import { site } from "@/content/site";
-import { meta } from "@/lib/meta";
-export const metadata = meta("/blog", "Writing", "Posts by Prakarsh Goel, from Medium.");
-export const revalidate = 900;
+export const metadata: Metadata = { title: "Blog", alternates: { canonical: "/blog" } };
+export const revalidate = 21600;
 export default function BlogPage() {
-  return <><PageTop title="Writing"><p>Things I’d explain over chai, but in markdown.</p></PageTop><div className="wrap"><MediumFeed user={site.medium} /></div></>;
+  return (
+    <div className="gutter">
+      <div><Head label="blog" title="Things I’d explain over chai, but in markdown." /></div>
+      <div data-mm style={{ paddingBottom: 40 }}><MediumFeed user={site.medium} /></div>
+    </div>
+  );
 }

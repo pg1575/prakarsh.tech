@@ -34,11 +34,23 @@ export async function loadLeetCode(user: string): Promise<LCData | null> {
 export default async function LeetCode({ user }: { user: string }) {
   const d = await loadLeetCode(user);
   const url = `https://leetcode.com/u/${user}/`;
-  if (!d) return <p className="heat-block"><a className="btn line" href={url} target="_blank" rel="noreferrer">See my LeetCode profile</a></p>;
+  if (!d) return <a className="btn btn-secondary" href={url} target="_blank" rel="noreferrer">Open LeetCode profile ↗</a>;
   return (
-    <div className="heat-block">
-      <h3><a href={url} target="_blank" rel="noreferrer">{d.solved.All} LeetCode problems solved</a> <small>{d.solved.Easy} easy, {d.solved.Medium} medium, {d.solved.Hard} hard</small></h3>
+    <>
+      <div className="sec-head">
+        <div>
+          <p className="eyebrow">§04 · coding profile</p>
+          <h2 className="glow-text">{d.solved.All} problems solved <small>- on LeetCode</small></h2>
+        </div>
+        <a href={url} target="_blank" rel="noreferrer" className="label" style={{ color: "var(--fg-muted)" }}>LeetCode profile ↗</a>
+      </div>
+      <div className="creds-line" style={{ marginBottom: 36 }}>
+        <a href={url} target="_blank" rel="noreferrer">Easy<b>{d.solved.Easy}</b></a>
+        <a href={url} target="_blank" rel="noreferrer">Medium<b>{d.solved.Medium}</b></a>
+        <a href={url} target="_blank" rel="noreferrer">Hard<b>{d.solved.Hard}</b></a>
+        {d.ranking > 0 && <a href={url} target="_blank" rel="noreferrer">Rank<b>{d.ranking.toLocaleString("en-IN")}</b></a>}
+      </div>
       <LeetCal years={d.years} />
-    </div>
+    </>
   );
 }

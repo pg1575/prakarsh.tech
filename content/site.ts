@@ -1,370 +1,487 @@
 // ─────────────────────────────────────────────────────────────
-//  Professional content. The resume (public/resume.pdf) is the
-//  source of truth: every `src` below names the resume section
-//  that supports the claim, and the "Sources" switch in the header
-//  prints it on the page. Details that come from a project's public
-//  repository say so. See PORTFOLIO_CONTENT_SOURCE.md.
+//  Everything on the site comes from this file.
+//  Edit text, links and toggles here — no need to touch components.
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  url: "https://www.prakarsh.tech", // the address the domain redirects to; canonical links and the sitemap must match it
+  url: "https://prakarsh.tech",
   name: "Prakarsh Goel",
-  description:
-    "Prakarsh Goel is a QA intern on reinforcement learning at Arcfront and a Computer Science (Data Science) student at Bennett University. Projects in RL, scam detection and forecasting.",
-  city: "Bengaluru, India",
-  email: "prakarshgoel1575@gmail.com",
+  short: "pg",
+  role: "Data Science student",
+  tagline: "QA, AI/ML, and building things that actually work.",
+  bio: "I’m a Data Science student at Bennett University who enjoys breaking software, building projects, and exploring how AI can solve real-world problems. From reinforcement learning to scam detection, I like working on things that go beyond just looking good on a resume.",
+  aside:
+    "Currently teaching agents to play games and teaching myself to find the bugs before they find users.",
+  education: {
+    school: "Bennett University",
+    logo: "/logos/bennett.png",
+    degree: "B.Tech, Data Science",
+    years: "2023 – 2027",
+    place: "Greater Noida, UP",
+    status: "Semester 7 of 8",
+    // Key courses from the university course plan, shown on /work.
+    coursework: [
+      {
+        group: "AI & machine learning",
+        courses: ["Artificial Intelligence & Machine Learning", "Applications of AI", "Soft Computing", "AI and Society"],
+      },
+      {
+        group: "Data & analytics",
+        courses: [
+          "Data Mining & Predictive Modelling",
+          "Time Series Analysis",
+          "Big Data Analytics & Business Intelligence",
+          "Business Intelligence & Analytics (NPTEL)",
+          "Advanced Database Management Systems",
+        ],
+      },
+      {
+        group: "Computer science",
+        courses: [
+          "Design & Analysis of Algorithms",
+          "Competitive Programming",
+          "High Performance Computing",
+          "Operating Systems",
+          "Computer Networks",
+          "Automata Theory & Computability",
+        ],
+      },
+      {
+        group: "Maths & research",
+        courses: ["Linear Algebra & Differential Equations", "Discrete Mathematical Structures", "Undergraduate Research in CSE"],
+      },
+    ],
+    // Courses running this semester get a live dot.
+    current: ["Advanced Database Management Systems"],
+    capstone: { name: "MindScope", note: "A student well-being platform, built this semester as a team of three. I owned the data pipeline and the Insights page.", href: "/projects#mindscope" },
+  },
+  focus: [
+    "QA at Arcfront — getting better at testing, debugging and finding edge cases in RL environments.",
+    "Building AI/ML projects: a DQN agent that plays FlappyBird and a Transformer–RAG system that catches SMS scams.",
+    "Two research papers under review: AI-based scam detection and groundwater time-series forecasting.",
+    "Final-year capstone: MindScope, a student well-being platform. I built its data pipeline and Insights page.",
+  ],
+  location: {
+    city: "Electronic City, Bengaluru",
+    coords: "12.85° N, 77.66° E",
+    timezone: "Asia/Kolkata",
+  },
+  contact: {
+    email: "prakarshgoel1575@gmail.com",
+    whatsapp: "+91 63630 40595",
+    whatsappLink: "https://wa.me/916363040595",
+  },
   resume: "/resume.pdf",
   github: "pg1575",
   medium: "prakarshgoel1575",
-  leetcode: "pg1575",
 };
 
-export const links = {
-  linkedin: { name: "LinkedIn", href: "https://www.linkedin.com/in/prakarshgoel1575/" },
-  github: { name: "GitHub", href: "https://github.com/pg1575" },
-  others: [
-    { name: "Medium", href: "https://medium.com/@prakarshgoel1575" },
-    { name: "LeetCode", href: "https://leetcode.com/u/pg1575/" },
-    { name: "YouTube", href: "https://www.youtube.com/@PrakarshGoel" },
-    { name: "X", href: "https://x.com/pg_1575" },
-    { name: "Instagram", href: "https://www.instagram.com/pg_1575/" },
+// Primary socials get large cards; the rest render as a compact list.
+export const socials = {
+  primary: [
+    {
+      name: "LinkedIn",
+      handle: "prakarshgoel1575",
+      href: "https://www.linkedin.com/in/prakarshgoel1575/",
+      note: "The professional version of me. Same jokes, fewer of them.",
+    },
+    {
+      name: "GitHub",
+      handle: "pg1575",
+      href: "https://github.com/pg1575",
+      note: "Where the code lives, trains, and occasionally converges.",
+    },
+  ],
+  secondary: [
+    { name: "Medium", handle: "@prakarshgoel1575", href: "https://medium.com/@prakarshgoel1575" },
+    { name: "YouTube", handle: "@PrakarshGoel", href: "https://www.youtube.com/@PrakarshGoel" },
+    { name: "X", handle: "@pg_1575", href: "https://x.com/pg_1575" },
+    // Set `show: true` once your Instagram fits the portfolio look.
+    { name: "Instagram", handle: "@pg_1575", href: "https://www.instagram.com/pg_1575/" },
   ],
 };
 
-export const quote =
-  "I put “Data Science” and “QA” on everything because I like building models and then trying very hard to break them.";
-
-export const education = {
-  school: "Bennett University",
-  logo: "/logos/bennett.png",
-  degree: "Bachelor of Technology in Computer Science and Engineering (Data Science)",
-  short: "B.Tech, Computer Science and Engineering (Data Science)",
-  years: "2023 – 2027",
-  place: "Greater Noida, UP",
-  cgpa: "7.66 / 10",
-  coursework: ["Machine Learning", "Time Series Analysis", "Data Mining", "Big Data Analytics", "Algorithms", "DBMS"],
-  src: "Resume, Education",
-};
-
-export type Job = {
-  id: string;
+export type Experience = {
   company: string;
+  logo?: string; // path in /public/logos — falls back to a monogram
+  logoDark?: boolean; // true for a light mark that sits on the dark tile
   formerly?: string;
-  logo?: string;
-  logoDark?: boolean;
   role: string;
-  mode: string;
+  type: string; // shown in the square badge, e.g. INTERN
+  current?: boolean;
   period: string;
-  start: string; // YYYY-MM
-  end?: string; // omit when current
-  points: { lead: string; body: string }[];
-  uses: string[];
-  src: string;
+  mode?: string;
+  tech: string[]; // names must match keys in components/tech.tsx for icons
+  points: { title: string; body: string; tags?: string[] }[];
 };
 
-export const experience: Job[] = [
+export const experience: Experience[] = [
   {
-    id: "arcfront",
     company: "Arcfront",
-    formerly: "formerly Evaratus, Scaler AI Labs",
+    formerly: "Evaratus · Scaler AI Labs",
     logo: "/logos/arcfront.png",
     logoDark: true,
-    role: "QA Intern, Reinforcement Learning",
-    mode: "Bengaluru, India, onsite",
-    period: "Oct 2026 – Present",
-    start: "2026-10",
+    role: "QA Intern",
+    type: "Intern",
+    current: true,
+    period: "Oct 2026 – Ongoing",
+    mode: "Onsite · Bengaluru",
+    tech: ["Foundry", "Loop", "GitHub", "Claude", "Docker", "Selenium", "Python", "Reinforcement learning"],
     points: [
-      { lead: "Validate", body: "RL tasks for the MTS team, checking task specs, expected outputs and grading logic." },
-      { lead: "Stress-test", body: "RL environments with edge-case and adversarial inputs to find reward hacks and failure modes." },
-      { lead: "Automate", body: "browser checks with Selenium and Python, and run environments in Docker so bugs reproduce." },
+      {
+        title: "RL task validation for the MTS team",
+        body: "Validating reinforcement-learning tasks end to end on Foundry: checking task specs, expected outputs and grading logic so every task is solvable, unambiguous and scored fairly before it reaches training.",
+        tags: ["Foundry", "Task validation", "Graders"],
+      },
+      {
+        title: "Edge-case hunting in agent environments",
+        body: "Stress-testing RL environments with boundary and adversarial inputs to surface reward hacks, broken state transitions and failure modes, then flagging them with clear repro steps.",
+        tags: ["Edge cases", "Reward design", "Failure modes"],
+      },
+      {
+        title: "Automated browser checks with Selenium",
+        body: "Scripting Selenium runs to replay agent trajectories in web-based environments, turning manual click-through QA into repeatable checks.",
+        tags: ["Selenium", "Python", "Test automation"],
+      },
+      {
+        title: "Reproducible environments & AI-assisted review",
+        body: "Running environments in Docker so bugs reproduce the same way every time, and using Claude to trace long agent runs and speed up review. Issues and fixes tracked through GitHub and Loop.",
+        tags: ["Docker", "Claude", "GitHub", "Loop"],
+      },
     ],
-    uses: ["Selenium", "Python", "Docker"],
-    src: "Resume, Experience: Arcfront",
   },
   {
-    id: "climetrix",
-    company: "Climetrix",
-    role: "Finance Operations",
-    mode: "Freelance, remote",
-    period: "Jun 2024 – Present",
-    start: "2024-06",
-    points: [{ lead: "Maintain", body: "financial records and manage accounts payable and receivable, with organised tracking and reporting." }],
-    uses: [],
-    src: "Resume, Experience: Climetrix",
-  },
-  {
-    id: "chegg",
     company: "Chegg",
     logo: "/logos/chegg.png",
-    role: "Managed Network Expert, Statistics and Probability",
-    mode: "Remote",
+    role: "Managed Network Expert",
+    type: "Expert",
     period: "Feb 2024 – Mar 2026",
-    start: "2024-02",
-    end: "2026-03",
-    points: [{ lead: "Solved", body: "advanced statistics and probability problems, with structured, step-by-step solutions." }],
-    uses: ["Statistics"],
-    src: "Resume, Experience: Chegg",
+    mode: "Remote · Statistics & Probability",
+    tech: ["Statistics", "Probability"],
+    points: [
+      {
+        title: "Advanced statistics & probability solutions",
+        body: "Solved advanced academic problems in Statistics and Probability with high conceptual accuracy.",
+        tags: ["Statistics", "Probability"],
+      },
+      {
+        title: "Step-by-step explanations",
+        body: "Wrote structured, step-by-step solutions to quantitative and analytical questions for learners.",
+        tags: ["Teaching", "Technical writing"],
+      },
+    ],
+  },
+  {
+    company: "Climetrix",
+    role: "Finance Operations",
+    type: "Freelance",
+    current: true,
+    period: "Jun 2024 – Ongoing",
+    mode: "Remote",
+    tech: ["Financial tracking", "Reporting"],
+    points: [
+      {
+        title: "Books & payables",
+        body: "Maintain financial records and manage accounts payable and receivable for smooth transaction handling.",
+        tags: ["Accounts payable", "Accounts receivable"],
+      },
+      {
+        title: "Tracking & reporting",
+        body: "Support day-to-day business operations with organised financial tracking and reporting.",
+        tags: ["Financial tracking", "Reporting"],
+      },
+    ],
   },
 ];
 
-export type Shot = { src: string; alt: string; caption: string; w: number; h: number; video?: string };
-export type Project = {
+export type Work = {
   slug: string;
-  kind: "Research" | "Project";
+  kind: "research" | "project";
   title: string;
-  fullTitle?: string;
+  short: string;
   year: string;
   status?: string;
-  area: string;
-  line: string; // one sentence, used on cards
-  hook?: string; // a second line for the home page, when there is something worth adding
-  role: string;
+  advisor?: string;
+  fullTitle?: string;
   stack: string[];
-  figure?: { value: string; label: string };
-  results?: { value: string; label: string }[];
-  sections: { heading: string; body: string[]; src: string }[];
-  repo?: string;
-  shots?: Shot[];
-  src: string;
+  metrics?: { value: string; label: string }[];
+  summary: string;
+  sections: { heading: string; body: string[] }[];
+  repo?: string; // add your GitHub link — the button appears automatically
+  paper?: string; // add once published
+  media?: { src: string; alt: string; caption?: string }[]; // put files in /public/work/<slug>/
 };
 
-export const projects: Project[] = [
-  {
-    slug: "flappybird-rl",
-    kind: "Project",
-    title: "FlappyBird RL",
-    year: "2026",
-    area: "Reinforcement learning",
-    line: "An agent that learned Flappy Bird, fell apart when the pipes sped up, and was rebuilt to handle it.",
-    role: "Rebuilt the agent, the engine and the tests",
-    stack: ["Python", "PyTorch", "Gymnasium", "NumPy", "Pygame", "pytest", "GitHub Actions"],
-    figure: { value: "1,000", label: "pipes, the test cap, reached in every unseen-seed game on Easy and Normal" },
-    results: [
-      { value: "20 of 20", label: "games reach the 1,000-pipe cap on Easy, and again on Normal, using seeds the agent never saw" },
-      { value: "848", label: "average pipes on Hard, up from 113\u2060–\u2060460 before the speed input and domain randomisation" },
-      { value: "51", label: "pytest tests, run by GitHub Actions" },
-      { value: "12×", label: "faster training after a thread fix" },
-    ],
-    sections: [
-      {
-        heading: "How it learns",
-        body: ["The rebuild uses a Double Dueling DQN with 3-step returns. Prioritised replay runs on a custom sum-tree, so the agent revisits the moments it got most wrong."],
-        src: "Resume, Projects: FlappyBird RL",
-      },
-      {
-        heading: "What broke",
-        body: [
-          "The best early agent was perfect on Normal but averaged only 113\u2060–\u2060460 pipes on Hard. It had no way to see how fast the pipes were moving.",
-          "Training also peaked and then got worse. With uniform replay, one run fell from 1,000 pipes to 14.",
-        ],
-        src: "Resume, Projects: FlappyBird RL. Replay collapse: repository README",
-      },
-      {
-        heading: "What fixed it",
-        body: ["Pipe speed became an input, and every training episode drew a new world. That lifted Hard to an average of 848 pipes. Insane, with an average of 37, is still unsolved."],
-        src: "Resume, Projects: FlappyBird RL. Insane result: repository README",
-      },
-      {
-        heading: "The engine",
-        body: ["The game engine is separate from the graphics and simulates about one million frames a second. All 51 tests run in GitHub Actions on every push."],
-        src: "Resume, Projects: FlappyBird RL. CI trigger: repository workflow",
-      },
-    ],
-    repo: "https://github.com/pg1575/flappy-bird",
-    shots: [
-      { src: "/work/flappybird/watch.webp", video: "/work/flappybird/watch.mp4", w: 640, h: 490, alt: "Watch AI mode: the agent flying through pipes beside a live panel of its neural network, inputs and decisions", caption: "Watch AI shows the network, its inputs and each flap-or-glide decision as it happens." },
-      { src: "/work/flappybird/train.webp", w: 1176, h: 900, alt: "Train AI mode: the game beside live charts of score, loss and test score", caption: "Train AI starts a blank agent and charts its progress." },
-      { src: "/work/flappybird/versus.webp", w: 1176, h: 900, alt: "Human versus AI mode: a split screen with identical pipes on both sides", caption: "Human vs AI gives both players the same pipes." },
-      { src: "/work/flappybird/menu.webp", w: 1176, h: 900, alt: "The game’s main menu with play, watch, train and versus modes", caption: "The main menu." },
-    ],
-    src: "Resume, Projects: FlappyBird RL",
-  },
+export const work: Work[] = [
   {
     slug: "scamshield-ai",
-    kind: "Research",
+    kind: "research",
     title: "ScamShield AI",
-    fullTitle: "ScamShield AI: Transformer–RAG Framework for SMS Scam Detection",
+    fullTitle:
+      "ScamShield AI: A Transformer–RAG Framework for Real-Time SMS Scam Detection and Explainable Guidance in India",
+    short: "Catches SMS scams, says what kind they are, and explains how to stay safe.",
     year: "2026",
-    status: "Paper under review",
-    area: "NLP and security",
-    line: "Reads a text message, decides whether it is a scam, names the type, and explains what to do next.",
-    role: "Research with Prof. Sanchit Tyagi",
-    stack: ["Transformers", "RAG", "NLP"],
-    figure: { value: "96.4%", label: "accuracy with the Dual-Head Shared-Encoder model" },
-    results: [
+    status: "Under review",
+    advisor: "Prof. Sanchit Tyagi",
+    stack: ["Transformers", "RAG", "PyTorch", "NLP"],
+    metrics: [
       { value: "96.4%", label: "accuracy" },
-      { value: "91.2%", label: "macro-F1" },
-      { value: "97.8%", label: "F1 on phishing URLs" },
+      { value: "91.2%", label: "macro-F1, 8 scam classes" },
+      { value: "97.8%", label: "phishing-URL F1" },
     ],
+    summary:
+      "A Transformer–RAG framework for SMS scam detection, eight-class scam categorisation, phishing URL scoring, and explainable safety guidance for users in India.",
     sections: [
       {
-        heading: "What it does",
-        body: ["ScamShield detects scam messages, sorts them into eight classes, scores the URLs they contain for phishing, and gives safety guidance that explains itself."],
-        src: "Resume, Research Experience: ScamShield AI",
+        heading: "The problem",
+        body: [
+          "SMS scams in India change wording faster than keyword filters can keep up. Flagging a message is only half the job — people also need to know what kind of scam it is and what to do next.",
+        ],
       },
       {
-        heading: "How it is built",
-        body: ["The reported results come from a Dual-Head Shared-Encoder: one encoder feeding two output heads. The framework pairs it with retrieval-augmented generation (RAG)."],
-        src: "Resume, Research Experience: ScamShield AI",
+        heading: "Approach",
+        body: [
+          "A dual-head shared-encoder Transformer classifies each message as scam or legitimate and assigns one of eight scam categories in a single pass.",
+          "Links inside the message are scored separately for phishing risk.",
+          "A retrieval-augmented advisory layer pulls relevant safety guidance and explains why the message was flagged, in plain language.",
+        ],
+      },
+      {
+        heading: "Results",
+        body: [
+          "96.4% accuracy, 91.2% macro-F1 across the eight categories, and 97.8% F1 on phishing URL detection.",
+        ],
       },
     ],
-    src: "Resume, Research Experience: ScamShield AI",
-  },
-  {
-    slug: "mindscope",
-    kind: "Project",
-    title: "MindScope",
-    year: "2026",
-    status: "Capstone",
-    area: "Data analytics",
-    line: "A student well-being web app. I built the Python data pipeline and the Insights page.",
-    role: "Data pipeline and Insights page, in a team of three",
-    stack: ["Python", "Pandas", "Next.js", "TypeScript", "MongoDB", "Chart.js"],
-    hook: "19 of the 20 factors in the data track stress suspiciously well. The page says so.",
-    sections: [
-      {
-        heading: "The app",
-        body: ["Students check in on their well-being and stress, keep a private mood journal, and explore what a public student-stress dataset shows. It supports self-reflection and does not diagnose anything."],
-        src: "Repository README, section 1",
-      },
-      {
-        heading: "My part",
-        body: ["I built the Python data pipeline and the Insights page. The page has six interactive charts, each with an explanation, its limitations and a data table."],
-        src: "Resume, Projects: MindScope. Chart details: repository README",
-      },
-      {
-        heading: "The awkward finding",
-        body: ["19 of the 20 factors correlate with stress at |r| ≥ 0.5, which is unusually uniform for survey data. So the app presents the patterns as illustrations, not as estimates for real students."],
-        src: "Repository README, section 20",
-      },
-      {
-        heading: "The team",
-        body: ["Built with Geetesh Dalal (lead development) and Mehul Kataria (testing), supervised by Dr. Nisha Ahuja."],
-        src: "Repository README, section 19",
-      },
-    ],
-    repo: "https://github.com/pg1575/MindScope",
-    shots: [
-      { src: "/work/mindscope/insights.webp", w: 1366, h: 860, alt: "MindScope’s Insights page: a bar chart of how each factor moves with stress level", caption: "The Insights page, which I built." },
-      { src: "/work/mindscope/landing.webp", w: 1366, h: 860, alt: "MindScope’s landing page asking “How are you, really?”", caption: "The landing page, built by the team." },
-      { src: "/work/mindscope/dashboard.webp", w: 1024, h: 1762, alt: "MindScope’s dashboard with a demo account’s mood trend, check-ins and calendar", caption: "The top of the student dashboard with a demo account, built by the team." },
-    ],
-    src: "Resume, Projects: MindScope. Data caveat: repository README",
   },
   {
     slug: "groundwater-forecasting",
-    kind: "Research",
-    title: "Groundwater, Italy",
+    kind: "research",
+    title: "Groundwater forecasting, Italy",
     fullTitle: "Advanced Forecasting of Groundwater Levels in Italy",
+    short: "Five forecasting models, one aquifer question: which one should water managers trust?",
     year: "2025",
-    status: "Paper under review",
-    area: "Time-series forecasting",
-    line: "Five forecasting models, one question: which should you trust with groundwater?",
-    role: "Research with Dr. Manoj Kumar",
+    status: "Under review",
+    advisor: "Dr. Manoj Kumar",
     stack: ["ARIMA", "Prophet", "LSTM", "XGBoost", "GARCH"],
+    metrics: [
+      { value: "5", label: "models compared" },
+      { value: "RMSE · MAE", label: "evaluation" },
+    ],
+    summary:
+      "Time-series analysis of Italian groundwater levels, comparing classical, ML and deep-learning forecasters for groundwater management and climate-risk analysis.",
     sections: [
       {
-        heading: "The work",
-        body: ["I implemented ARIMA, Prophet, LSTM, XGBoost and GARCH to forecast groundwater time-series data."],
-        src: "Resume, Research Experience: Groundwater",
+        heading: "The problem",
+        body: [
+          "Groundwater levels drive irrigation, drinking-water and drought planning. Picking the wrong forecaster means planning around the wrong future.",
+        ],
       },
       {
-        heading: "The comparison",
-        body: ["Each model was compared on RMSE and MAE, with groundwater management and climate-risk analysis in mind."],
-        src: "Resume, Research Experience: Groundwater",
+        heading: "Approach",
+        body: [
+          "Analysed groundwater time-series data and implemented ARIMA, Prophet, LSTM, XGBoost and GARCH forecasters.",
+          "Compared every model on RMSE and MAE to find which approaches hold up for management and climate-risk use.",
+        ],
       },
     ],
-    src: "Resume, Research Experience: Groundwater",
   },
   {
-    slug: "virtual-assistant",
-    kind: "Project",
-    title: "Virtual Assistant",
-    year: "2025",
-    area: "Voice automation",
-    line: "A Mac you can talk to: apps, Bluetooth, files and live weather, controlled by voice.",
-    role: "Group project",
-    stack: ["Python", "Speech Recognition", "Generative AI", "WeatherAPI", "AppleScript"],
+    slug: "mindscope",
+    kind: "project",
+    title: "MindScope",
+    fullTitle: "MindScope: A Web-Based Platform for Student Mental Well-being and Academic Stress Awareness",
+    short: "A student well-being platform: check-ins, a mood journal and a dashboard, plus insights from 1,100 students’ stress data.",
+    year: "2026",
+    status: "Capstone",
+    advisor: "Dr. Nisha Ahuja",
+    repo: "https://github.com/pg1575/MindScope",
+    stack: ["Next.js", "TypeScript", "Express.js", "MongoDB", "Python", "Pandas", "Matplotlib", "Chart.js", "Gemini"],
+    metrics: [
+      { value: "1,100", label: "records analysed" },
+      { value: "r = −0.76", label: "self-esteem vs stress" },
+      { value: "90% vs 7%", label: "high stress: poor vs good sleep" },
+    ],
+    summary:
+      "Our final-year capstone at Bennett University, built with Geetesh Dalal and Mehul Kataria. Students check in on their well-being and stress, keep a private mood journal, follow their trends on a dashboard, and explore what a public student-stress dataset shows. I owned the data side: the Python analysis pipeline and the app’s Insights page.",
+    media: [
+      {
+        src: "/work/mindscope-insights.webp",
+        alt: "MindScope’s Insights page: a bar chart of how each of the 20 factors moves with stress level",
+      },
+    ],
     sections: [
       {
         heading: "What it does",
-        body: ["A voice-controlled macOS automation toolkit in Python. It opens and closes apps, switches Bluetooth, manages files, and reports live weather and air quality."],
-        src: "Resume, Projects: Virtual Assistant",
+        body: [
+          "Three check-ins scored on the server: the WHO-5 well-being index, the PSS-10 perceived stress scale and our own Stress Factors Check, all clearly labelled as non-diagnostic.",
+          "A private mood journal and a dashboard with trends, a 12-week mood calendar and patterns from the student’s own tags.",
+          "A Gemini coping assistant that checks every message for crisis language first and goes straight to helplines when needed. If Gemini is unavailable, it falls back to a library of 16 curated strategies.",
+          "Installable as an app, with helplines that still show when the connection drops.",
+        ],
       },
       {
-        heading: "The team",
-        body: ["Built with Vedant Singh Bedi and Harsh Modi."],
-        src: "Repository README",
+        heading: "My part: the data",
+        body: [
+          "Built the Python pipeline (Pandas, NumPy, Matplotlib) that runs seven data-quality checks on the Kaggle Student Stress Level dataset, then analyses 20 psychological, physiological, academic, social and environmental factors against stress level.",
+          "Strongest links: self-esteem (r = −0.76), bullying (0.75) and sleep quality (−0.75). Among students with the two poorest sleep ratings, 90% were in the highest stress level, against 7% of the best sleepers.",
+          "Flagged the caveats too: 19 of the 20 factors correlate with stress at |r| ≥ 0.5, unusually uniform for survey data, so the app presents the patterns as illustrative associations, not causes.",
+          "Built the Insights page: six interactive charts, each with how to read it, its limitations and a data table.",
+        ],
+      },
+      {
+        heading: "Under the hood",
+        body: [
+          "Next.js and TypeScript front end, an Express.js REST API with Zod validation, and MongoDB keeping each student’s records separate from the dataset findings. Charts in Chart.js.",
+          "bcrypt-hashed passwords, httpOnly session cookies, a strict Content-Security-Policy and rate limits. Zero WCAG 2.2 AA violations in axe-core scans and a Lighthouse accessibility score of 100.",
+          "Tested end to end: 16 pipeline tests check every exported number against a recalculation from the raw CSV, alongside backend API tests and 13 Playwright journeys.",
+          "Complete and running end to end locally since November 2026.",
+        ],
       },
     ],
+  },
+  {
+    slug: "flappybird-rl",
+    kind: "project",
+    title: "FlappyBird RL v2",
+    short: "A Double Dueling DQN that reaches the 1,000-pipe cap on Easy and Normal, in a game you can play, watch, train and race.",
+    year: "2026",
+    stack: ["Python", "PyTorch", "Gymnasium", "NumPy", "Pygame", "pytest", "GitHub Actions"],
+    metrics: [
+      { value: "100%", label: "reach 1,000 pipes, Easy/Normal" },
+      { value: "848", label: "avg pipes on Hard" },
+      { value: "51", label: "automated tests + CI" },
+    ],
+    summary:
+      "A Flappy Bird game with a Deep Q-Network agent that learns to play it. Play it yourself, watch the AI think in real time, train a new agent from scratch inside the game, or race it on identical pipes. A full rebuild of my college project.",
+    repo: "https://github.com/pg1575/flappy-bird",
+    media: [
+      {
+        src: "/work/flappybird-watch-ai.webp",
+        alt: "Watch AI mode: the agent flies through the pipes while a live panel shows its neural network, what it sees and each flap-or-glide decision",
+      },
+    ],
+    sections: [
+      {
+        heading: "Results",
+        body: [
+          "Tested on 20 games per difficulty with seeds it never trained on, capped at 1,000 pipes: Easy and Normal reach the cap in every game, Hard averages 848 pipes (75% reach the cap) and Insane averages 37.",
+          "Adding pipe speed as an input and training on randomised worlds lifted Hard from an average of 113–460 to 848. Insane, with moving pipes and shrinking gaps, is the next target.",
+        ],
+      },
+      {
+        heading: "The agent",
+        body: [
+          "Double DQN with a dueling network, 3-step returns and prioritized experience replay on a custom vectorised sum-tree, stabilised with a target network, Huber loss, gradient clipping and learning-rate decay.",
+          "10 normalised inputs. Every training episode randomises gap size, pipe speed, pipe spacing and moving pipes, and the final model was picked from snapshots of two training seeds, then tested on unseen ones.",
+          "Diagnosed DQN’s “peak then collapse” instability (uniform replay fell from 1,000 pipes to 14) and fixed it with prioritized replay, a lower learning rate, a 1% exploration floor and snapshot selection.",
+        ],
+      },
+      {
+        heading: "Engine & game",
+        body: [
+          "A deterministic, frame-based engine separated from rendering runs at about 1M frames/s, wrapped in a Gymnasium environment that passes check_env. The rebuild fixed v1 bugs: rewards accumulating across steps, a score that counted time instead of pipes, and pipes spawned on a real-time clock.",
+          "In pygame at 60 FPS (under 8 ms a frame): Watch AI shows a live network view, gradient-saliency explanations of each decision, Q-values and sensor overlays from 1x to MAX speed; Train AI has a live dashboard; Human vs AI races three calibrated AI levels on identical pipes.",
+        ],
+      },
+      {
+        heading: "Engineering",
+        body: [
+          "51 automated tests, including every UI screen run without a display, with GitHub Actions CI running ruff and pytest on Python 3.10 and 3.12.",
+          "Fixed a PyTorch thread-contention problem for 12× faster in-game training, and batched evaluation runs about 5× faster. Training CLI with CSV and TensorBoard logs; works with both pygame and pygame-ce.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "virtual-assistant",
+    kind: "project",
+    title: "Virtual Assistant",
+    short: "A voice-controlled macOS toolkit: weather, apps, Bluetooth and files, hands-free.",
+    year: "2025",
+    stack: ["Python", "SpeechRecognition", "pyttsx3", "Gemini", "WeatherAPI", "AppleScript"],
+    summary:
+      "A voice-controlled Python automation toolkit for weather, application, Bluetooth and file management on macOS. Built with Vedant Singh Bedi and Harsh Modi.",
     repo: "https://github.com/pg1575/Virtual-Assistant",
-    src: "Resume, Projects: Virtual Assistant",
+    sections: [
+      {
+        heading: "What it does",
+        body: [
+          "Listens with speech recognition, replies with text-to-speech, and runs system commands without touching the keyboard.",
+          "Reports real-time weather, rain chance and AQI through WeatherAPI, auto-detecting location via macOS CoreLocation.",
+          "Opens and closes apps, toggles Bluetooth and creates, renames, moves or deletes files — all by voice, through AppleScript and Python.",
+          "Uses Google’s Gemini API for open-ended questions.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "boston-housing",
+    kind: "project",
+    title: "Boston Housing Analysis",
+    short: "Statistical tests on U.S. Census housing data to explain what actually moves Boston home prices.",
+    year: "2024",
+    stack: ["Python", "Pandas", "NumPy", "SciPy", "statsmodels", "Seaborn"],
+    metrics: [
+      { value: "p < 0.001", label: "river homes priced higher" },
+      { value: "r = 0.76", label: "NOX vs industry" },
+      { value: "R² = 0.06", label: "distance vs value" },
+    ],
+    summary:
+      "Played the data scientist at a Boston housing agency: explored U.S. Census housing data, visualised it, and used hypothesis tests and regression to answer management’s questions.",
+    repo: "https://github.com/pg1575/Project---Boston-Housing-Data-Analysis",
+    media: [{ src: "/work/boston-heatmap.webp", alt: "Correlation heatmap of the Boston housing features" }],
+    sections: [
+      {
+        heading: "What I tested",
+        body: [
+          "T-test: homes bounding the Charles River have a significantly different median value (t = −4.0, p ≈ 7×10⁻⁵).",
+          "ANOVA: median value differs across age groups of the housing stock (F = 36.4, p ≈ 2×10⁻¹⁵).",
+          "Pearson: nitric-oxide levels rise with industrial land share (r = 0.76).",
+          "OLS regression: distance to employment centres explains little of home value on its own (R² = 0.06).",
+        ],
+      },
+    ],
   },
 ];
 
-// Exactly the resume's Technical Skills section. `where` lists places the resume, or a project's
-// public repository, shows the skill in use. Skills without it are listed as plain text.
-type Skill = { name: string; where?: string[] };
-export const skills: { group: string; items: Skill[] }[] = [
-  {
-    group: "Languages",
-    items: [
-      { name: "Python", where: ["arcfront", "mindscope", "flappybird-rl", "virtual-assistant"] },
-      { name: "SQL" },
-      { name: "C++" },
-      { name: "TypeScript", where: ["mindscope"] },
-    ],
-  },
+export const stack: { group: string; note: string; items: string[] }[] = [
   {
     group: "Data science",
-    items: [
-      { name: "Statistics", where: ["chegg"] },
-      { name: "Hypothesis Testing" },
-      { name: "Regression" },
-      { name: "EDA", where: ["mindscope"] },
-      { name: "Predictive Modeling", where: ["groundwater-forecasting"] },
-      { name: "Time Series Forecasting", where: ["groundwater-forecasting"] },
-    ],
+    note: "Turning spreadsheets into opinions, then checking them.",
+    items: ["Data analysis", "Statistics", "Hypothesis testing", "Regression", "Data visualisation", "Predictive modelling", "Time-series forecasting"],
   },
   {
     group: "Machine learning",
-    items: [
-      { name: "Reinforcement Learning", where: ["arcfront", "flappybird-rl"] },
-      { name: "DQN", where: ["flappybird-rl"] },
-      { name: "Deep Learning", where: ["flappybird-rl", "scamshield-ai", "groundwater-forecasting"] },
-      { name: "Neural Networks", where: ["flappybird-rl", "scamshield-ai", "groundwater-forecasting"] },
-      { name: "Transformers", where: ["scamshield-ai"] },
-      { name: "NLP", where: ["scamshield-ai"] },
-      { name: "RAG", where: ["scamshield-ai"] },
-    ],
+    note: "From gradient boosting to agents that learn by failing.",
+    items: ["Reinforcement learning", "DQN", "Transformers", "RAG", "NLP", "LSTM", "XGBoost", "Neural networks"],
   },
   {
-    group: "QA and testing",
-    items: [
-      { name: "Test Automation", where: ["arcfront", "flappybird-rl"] },
-      { name: "pytest", where: ["flappybird-rl"] },
-      { name: "Selenium", where: ["arcfront"] },
-      { name: "CI (GitHub Actions)", where: ["flappybird-rl"] },
-      { name: "RL Task Validation", where: ["arcfront"] },
-      { name: "Edge-Case Analysis", where: ["arcfront"] },
-    ],
+    group: "QA & testing",
+    note: "Finding the edge case before production does.",
+    items: ["RL task validation", "Edge-case analysis", "Debugging", "Test automation", "Selenium", "Docker"],
   },
   {
-    group: "Libraries and tools",
-    items: [
-      { name: "PyTorch", where: ["flappybird-rl"] },
-      { name: "Gymnasium", where: ["flappybird-rl"] },
-      { name: "Pandas", where: ["mindscope"] },
-      { name: "NumPy", where: ["flappybird-rl", "mindscope"] },
-      { name: "SciPy" },
-      { name: "Matplotlib", where: ["mindscope"] },
-      { name: "Seaborn" },
-      { name: "Next.js", where: ["mindscope"] },
-      { name: "Docker", where: ["arcfront"] },
-      { name: "Git" },
-    ],
+    group: "Languages",
+    note: "Pick the right tool for the layer.",
+    items: ["Python", "SQL", "C++"],
+  },
+  {
+    group: "Libraries & tools",
+    note: "What’s open in the other tab.",
+    items: ["PyTorch", "NumPy", "Pandas", "SciPy", "statsmodels", "Seaborn", "Matplotlib", "Pygame", "SpeechRecognition", "pyttsx3", "Jupyter", "Git"],
   },
 ];
 
-// The certifications named on the resume, matched to their entries in certs.ts by credential ID.
-export const resumeCertIds = ["3NPJENH98IS1", "RAIXOJSXZG62", "81EM85PBRH71", "X2XPHQF2BGVP", "w4vIgwUBS3iK81YM1IzEYw", "IYDZOHWG26UE"];
+export const offTheClock = [
+  {
+    src: "/images/kainchi.webp",
+    alt: "Prakarsh standing at Kainchi Dham, a temple in the hills of Uttarakhand",
+    caption: "Kainchi Dham, Uttarakhand. Low signal, high signal-to-noise.",
+  },
+  {
+    src: "/images/runway.webp",
+    alt: "Prakarsh leaning on a flyover railing overlooking an airport runway",
+    caption: "Planespotting. Every takeoff is a well-tuned control problem.",
+  },
+];

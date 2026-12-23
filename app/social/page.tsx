@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
+import Head from "@/components/Head";
 import Feed from "@/components/Feed";
-import PageTop from "@/components/PageTop";
 import { socialPosts } from "@/content/extra";
-import { meta } from "@/lib/meta";
-export const metadata = meta("/social", "Photos", "Photos from off the training loop.");
+export const metadata: Metadata = { title: "Social", alternates: { canonical: "/social" } };
 export default function SocialPage() {
-  return <><PageTop title="Photos"><p>Off the training loop.</p></PageTop><div className="wrap"><Feed posts={socialPosts} /></div></>;
+  return (
+    <div className="gutter">
+      <div style={{ paddingBottom: 40 }}>
+        <Head label="social" title="Off the training loop." />
+        <div className="sub-head">r/social <span>·</span> <b>personal feed</b></div>
+        <Feed posts={socialPosts} />
+      </div>
+    </div>
+  );
 }

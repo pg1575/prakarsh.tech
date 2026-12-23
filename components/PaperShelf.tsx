@@ -6,11 +6,12 @@ import { ArrowUpRight } from "./icons";
 export default function PaperShelf({ papers }: { papers: Paper[] }) {
   const [mode, setMode] = useState<"timeline" | "publisher">("timeline");
   const [q, setQ] = useState("");
+  const [open, setOpen] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); input.current?.focus(); }
-      if (e.key === "Escape") { setQ(""); }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setOpen(true); setTimeout(() => input.current?.focus(), 0); }
+      if (e.key === "Escape") { setOpen(false); setQ(""); }
     };
     addEventListener("keydown", k); return () => removeEventListener("keydown", k);
   }, []);
@@ -28,12 +29,13 @@ export default function PaperShelf({ papers }: { papers: Paper[] }) {
           <button aria-pressed={mode === "timeline"} onClick={() => setMode("timeline")}>Timeline</button>
           <button aria-pressed={mode === "publisher"} onClick={() => setMode("publisher")}>By publisher</button>
         </div>
-        <input ref={input} type="search" className="search-input" placeholder="Search by title, author or journal…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search papers" />
+        <button className="search-btn" onClick={() => { setOpen(!open); setTimeout(() => input.current?.focus(), 0); }}><kbd>⌘ K</kbd> Search</button>
       </div>
+      {open && <input ref={input} className="search-input" placeholder="Search by title, author or journal…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search papers" />}
       {groups.length === 0 && <div className="empty-box">No paper matches “{q}”. Try <b>stress</b> or <b>Frontiers</b>.</div>}
       {groups.map(([k, items]) => (
-        <section key={k}>
-          <div className="year-h"><h3>{k}</h3><span>{items.length} {items.length === 1 ? "paper" : "papers"}</span></div>
+        <section key={k} data-mm>
+          <div className="year-h"><b style={mode === "publisher" ? { fontSize: 26 } : undefined}>{k}</b><span>{items.length} {items.length === 1 ? "paper" : "papers"}</span></div>
           <ul className="shelf">
             {items.map((p) => (
               <li key={p.url}>
@@ -41,7 +43,7 @@ export default function PaperShelf({ papers }: { papers: Paper[] }) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.logo} alt="" />
                   <div>
-                    <h4>{p.title}</h4>
+                    <h3>{p.title}</h3>
                     <div className="meta">{p.authors} · {mode === "timeline" ? p.venue : p.date} · {p.kind}</div>
                   </div>
                   <ArrowUpRight />
