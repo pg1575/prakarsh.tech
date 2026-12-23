@@ -356,4 +356,15 @@ main:has(.next) + footer .contact { margin-top: 0; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
 @media (forced-colors: active) { .btn, .seg button, .lab-presets button, .lab canvas, .specimen, .flow > *, .flow li, .skills-where, .tl-track i { border: 1px solid; clip-path: none; } .tl-track i { background: Highlight; forced-color-adjust: none; } }
-@media print { .top, .contact, .lab-sec, .loop button { display: none; } .hero, .case-top { background: none; color: #000; clip-path: none; } }
+@media print {
+  /* always the light palette, even from dark mode, and no solid blocks of ink */
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) { --bg: #fff; --raise: #f1eff7; --ink: #000; --soft: #444; --rule: #bbb; --violet: #4a0db0; color-scheme: light; }
+  body { font-size: 11pt; }
+  .top, .skip, .contact, .foot, .lab-sec, .next, .hero-cta, .loop button, .src-toggle, .btn, .index-panel, .shelf-bar { display: none !important; }
+  .hero, .case-top { background: none; color: #000; clip-path: none; padding: 0 0 1rem; } .fracture { color: #000; }
+  .case-art { margin-top: 1rem; } .case-art > *:first-child { box-shadow: none; }
+  .specimen, .specimen.alt { background: none; color: #000; padding: 0; }
+  .sec, .about, .results, .case-body, .shots { padding-top: 1.5rem; } .about { margin-top: 1.5rem; }
+  .tl-track, .tl-track i, .tl-now, .heat-grid i, .flow > *, .flow li, .logo, .skills-group button { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .spread, .job, .case-body section, figure, .tl, .verbs > div, .results dl > div { break-inside: avoid; } h2, h3 { break-after: avoid; }
+}
