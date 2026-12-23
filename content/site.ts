@@ -59,6 +59,7 @@ export const site = {
     "QA at Arcfront — getting better at testing, debugging and finding edge cases in RL environments.",
     "Building AI/ML projects: a DQN agent that plays FlappyBird and a Transformer–RAG system that catches SMS scams.",
     "Two research papers under review: AI-based scam detection and groundwater time-series forecasting.",
+    "Third paper in progress: how far a daily mood chart can be trusted.",
     "Final-year capstone: MindScope, a student well-being platform. I built its data pipeline and Insights page.",
   ],
   location: {
@@ -213,6 +214,69 @@ export type Work = {
 };
 
 export const work: Work[] = [
+  {
+    slug: "mood-reliability",
+    kind: "research",
+    title: "How Many Posts Make a Mood?",
+    fullTitle:
+      "How Many Posts Make a Mood? A Reliability-Aware Agentic AI Framework for Daily Mental Health Sentiment",
+    short: "Measures how much of a daily mood chart is real, and gives an AI agent a test to run before it explains one.",
+    year: "2026",
+    status: "In preparation",
+    advisor: "Dipika Jain",
+    // Add `repo: "https://github.com/pg1575/mood-reliability"` once that repository is public.
+    stack: ["Python", "Pandas", "SciPy", "scikit-learn", "Qwen3-4B", "AI agents", "JavaScript"],
+    metrics: [
+      { value: "41,104", label: "public posts analysed" },
+      { value: "0 of 32", label: "curves reached 0.50" },
+      { value: "18 → 0", label: "false alarms out of 20" },
+    ],
+    summary:
+      "Charts of online mood go up and down every day, and people explain every dip. This project measures how much of that movement is real, shows that an AI model invents stories about the rest, and gives an agent a test to run before it speaks. The paper is in preparation with Geetesh Dalal and Dipika Jain at Bennett University.",
+    media: [
+      {
+        src: "/work/mood-reliability.webp",
+        alt: "The project’s web page: as the slider goes from 15 to 1,905 posts a day, a jumpy mood curve settles and the page turns from coral to teal",
+      },
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        body: [
+          "A daily mood chart is an average of some posts. Take other posts from the same days and the curve should look the same. With too few posts it doesn’t, and the chart tells a story that isn’t there.",
+        ],
+      },
+      {
+        heading: "Approach",
+        body: [
+          "Collected public Bluesky posts on eight mental-health topics from September to December 2026, scored their tone, and used a variance-components model to measure the reliability of each daily curve, from 0 (all chance) to 1 (all real).",
+          "Gave a small language model 40 charts whose truth is known, half of them pure noise, and asked whether the mood had really changed.",
+          "Built an agent that runs the reliability test before it answers, and compared it with the model on its own and with a plain warning about chance.",
+        ],
+      },
+      {
+        heading: "Results",
+        body: [
+          "None of the 32 mood curves reached a reliability of 0.50, and the best got to 0.44. Reading a curve day by day takes about 0.80, which needs at least 90 to 1,300 posts a day depending on the topic. The search gave 7 to 80.",
+          "On its own, the AI told a false story about 18 of the 20 noise charts. With the test as a tool it told none, and it still found 18 of the 20 real changes.",
+          "A fixed rule with no AI got all 40 right. The decision belongs in code, and the AI should only explain it.",
+        ],
+      },
+      {
+        heading: "The web page",
+        body: [
+          "The preview above is an interactive page made for the project: add posts with a slider and watch the noise settle, browse every real curve, guess which charts are noise against the AI, or check your own CSV file without it leaving the browser.",
+          "Analysis in Python, Qwen3-4B run locally, and one file of plain JavaScript for the page. Built with help from Claude.",
+        ],
+      },
+      {
+        heading: "Limits",
+        body: [
+          "One platform, English posts, one small model and 40 test charts. The scores describe posts, not people, and can’t tell how anyone is feeling.",
+        ],
+      },
+    ],
+  },
   {
     slug: "scamshield-ai",
     kind: "research",

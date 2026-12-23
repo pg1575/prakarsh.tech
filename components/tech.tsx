@@ -39,6 +39,8 @@ const map: Record<string, Icon> = {
   "Chart.js": pick("siChartdotjs"),
   pytest: pick("siPytest"),
   "GitHub Actions": pick("siGithubactions"),
+  JavaScript: pick("siJavascript"),
+  "Qwen3-4B": pick("siQwen"),
 };
 
 // Dark brand colours vanish on the dark page, so lift them to the text colour.
