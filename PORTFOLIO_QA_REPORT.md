@@ -98,7 +98,7 @@ Checked at https://www.prakarsh.tech after the first release (`0ba7bb3`).
 | Redirect from `prakarsh.tech` to `www` | Keeps the page address |
 | `previous-site/` | Not reachable by visitors |
 | GitHub and LeetCode figures | Showing |
-| Medium posts | **Failed.** Medium refused Vercel's request during the build, so Writing was empty. Fixed in the next release with a known list and a retry every 15 minutes |
+| Medium posts | **Failed.** Medium refused Vercel's request during the build, so Writing was empty. Fixed in the next release with a known list and a retry every 15 minutes, then confirmed live with all nine posts |
 
 ## Not tested
 
