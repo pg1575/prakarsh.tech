@@ -103,7 +103,7 @@ h2 { font-size: clamp(2.4rem, 6vw, 5.25rem); }
 .hero h1 { font-weight: 800; letter-spacing: -.02em; line-height: .86; }
 .hero-type { display: block; }
 .hero-type > span { display: block; white-space: nowrap; }
-.hero-type { font-size: min(calc((100cqw - 2 * var(--pad)) / 6.05), 14.4rem, max(24vh, 7rem)); }
+.hero-type { font-size: min(calc((100cqw - 2 * var(--pad)) / 6.05), 14.4rem, max(24.8vh, 7rem)); }
 .l1 { font-stretch: 82.2%; } .l2 { font-stretch: 80%; } .l3 { font-stretch: 62%; }
 .fracture { position: relative; display: inline-block; color: var(--orange); cursor: default; touch-action: manipulation; }
 .fracture-size { visibility: hidden; }
@@ -123,6 +123,9 @@ h2 { font-size: clamp(2.4rem, 6vw, 5.25rem); }
   .hero-cta { width: 100%; } .hero-cta .btn { flex: 1; padding-inline: .75rem; }
 }
 .lost { min-height: 68vh; } .lost-type { font-size: min(44cqw, 60vh); font-stretch: 100%; } .lost .hero-foot { grid-template-columns: minmax(0, 30rem) auto; } @media (max-width: 860px) { .lost .hero-foot { grid-template-columns: 1fr; } }
+
+/* sections below the fold skip layout and paint until they are near the screen */
+.lab-sec, main > .sec:not(#projects), .about, .contact { content-visibility: auto; contain-intrinsic-size: auto 60rem; }
 
 /* sections */
 .sec { padding-block: var(--sec) 0; }
@@ -175,6 +178,8 @@ h2 { font-size: clamp(2.4rem, 6vw, 5.25rem); }
 .lab-sec { margin-top: var(--sec); padding-block: clamp(5rem, 11vw, 9rem); background: var(--night); color: var(--on-night); clip-path: polygon(0 2.4vw, 42% 0, 44% 1.3vw, 100% .4vw, 100% calc(100% - 3vw), 61% calc(100% - 1vw), 58% calc(100% - 2.2vw), 0 100%); }
 .lab-sec .sec-top p { color: var(--night-soft); }
 .lab { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1.5rem clamp(1.5rem, 3vw, 2.75rem); }
+.lab-wait { min-height: clamp(38rem, 48vw, 41rem); }
+@media (max-width: 1000px) { .lab-wait { min-height: 52rem; } }
 .lab-stage { position: relative; min-width: 0; }
 .lab canvas { display: block; width: 100%; aspect-ratio: 960 / 400; background: #1d1330; touch-action: manipulation; }
 .lab canvas:focus { outline: 3px solid var(--orange); }

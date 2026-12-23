@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Fracture from "@/components/Fracture";
-import Lab from "@/components/Lab";
+import LabLoader from "@/components/LabLoader";
 import SkillMap from "@/components/SkillMap";
 import Src from "@/components/Src";
 import Timeline from "@/components/Timeline";
@@ -70,7 +70,7 @@ export default async function Home() {
             <h2 id="lab-h">Your turn to break something</h2>
             <p>At work I push environments until they fail, then write down how to make it happen again. Try it. This pilot follows a simple hand-written rule, not my trained agent, so it will crack. Every failure can be replayed.</p>
           </div>
-          <Lab />
+          <LabLoader />
         </div>
       </section>
 

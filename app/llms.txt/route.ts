@@ -7,9 +7,9 @@ export function GET() {
 > ${site.description}
 
 Email: ${site.email}
-LinkedIn: ${links.linkedin.href}
-GitHub: ${links.github.href}
-Resume: ${site.url}${site.resume}
+- [LinkedIn](${links.linkedin.href})
+- [GitHub](${links.github.href})
+- [Resume, PDF](${site.url}${site.resume})
 
 ## Experience
 ${experience.map((j) => `### ${j.role}, ${j.company}${j.formerly ? ` (${j.formerly})` : ""}\n${j.period}. ${j.mode}.\n${j.points.map((p) => `- ${p.lead} ${p.body}`).join("\n")}`).join("\n\n")}
@@ -19,7 +19,7 @@ ${education.degree}, ${education.school}, ${education.years}. CGPA ${education.c
 Coursework: ${education.coursework.join(", ")}.
 
 ## Projects and research
-${projects.map((p) => `### ${p.fullTitle ?? p.title} (${p.year}${p.status ? `, ${p.status.toLowerCase()}` : ""})\n${p.line}\n${(p.results ?? []).map((r) => `- ${r.value} ${r.label}`).join("\n")}${p.results ? "\n" : ""}Built with: ${p.stack.join(", ")}\n${site.url}/projects/${p.slug}${p.repo ? `\nCode: ${p.repo}` : ""}`).join("\n\n")}
+${projects.map((p) => `### ${p.fullTitle ?? p.title} (${p.year}${p.status ? `, ${p.status.toLowerCase()}` : ""})\n${p.line}\n${(p.results ?? []).map((r) => `- ${r.value} ${r.label}`).join("\n")}${p.results ? "\n" : ""}Built with: ${p.stack.join(", ")}\n[Project page](${site.url}/projects/${p.slug})${p.repo ? ` [Code](${p.repo})` : ""}`).join("\n\n")}
 
 ## Skills
 ${skills.map((g) => `- ${g.group}: ${g.items.map((s) => s.name).join(", ")}`).join("\n")}
