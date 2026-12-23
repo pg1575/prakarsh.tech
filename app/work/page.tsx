@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import GitHubHeatmap from "@/components/GitHubHeatmap";
@@ -7,8 +6,9 @@ import PageTop from "@/components/PageTop";
 import Src from "@/components/Src";
 import Timeline from "@/components/Timeline";
 import { education, experience, site } from "@/content/site";
+import { meta } from "@/lib/meta";
 
-export const metadata: Metadata = { title: "Experience", description: "QA intern on reinforcement learning at Arcfront. Finance operations at Climetrix. Managed Network Expert at Chegg. B.Tech at Bennett University.", alternates: { canonical: "/work" } };
+export const metadata = meta("/work", "Experience", "QA intern on reinforcement learning at Arcfront. Finance operations at Climetrix. Managed Network Expert at Chegg. B.Tech at Bennett University.");
 export const revalidate = 21600;
 
 export default function WorkPage() {

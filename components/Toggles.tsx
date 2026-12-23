@@ -17,6 +17,8 @@ export function ThemeToggle() {
     const next = dark ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     save("pg-theme", next);
+    // The browser's own toolbar follows the page, not the system setting.
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => (m.content = next === "dark" ? "#130c1f" : "#edebf4"));
     setDark(!dark);
   };
   return <button className="icon-btn" onClick={flip} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>{dark ? <Sun /> : <Moon />}</button>;

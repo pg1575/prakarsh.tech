@@ -18,7 +18,7 @@ export async function card(lines: string[], accent: number, note: string, photo?
           </div>
           <div style={{ display: "flex", fontSize: 32, lineHeight: 1.25 }}>{note}</div>
         </div>
-        {src && <img src={src} width={400} height={630} style={{ objectFit: "cover" }} />}
+        {src && <img src={src} width={400} height={630} style={{ objectFit: "cover", transform: "scaleX(-1)" }} />}
       </div>
     ),
     { ...size, fonts: [{ name: "Archivo", data: font, weight: 800, style: "normal" }] }

@@ -7,7 +7,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  url: "https://prakarsh.tech",
+  url: "https://www.prakarsh.tech", // the address the domain redirects to; canonical links and the sitemap must match it
   name: "Prakarsh Goel",
   description:
     "Prakarsh Goel is a QA intern on reinforcement learning at Arcfront and a Computer Science (Data Science) student at Bennett University. Projects in RL, scam detection and forecasting.",
@@ -118,6 +118,7 @@ export type Project = {
   status?: string;
   area: string;
   line: string; // one sentence, used on cards
+  hook?: string; // a second line for the home page, when there is something worth adding
   role: string;
   stack: string[];
   figure?: { value: string; label: string };
@@ -141,7 +142,7 @@ export const projects: Project[] = [
     figure: { value: "1,000", label: "pipes, the test cap, reached in every unseen-seed game on Easy and Normal" },
     results: [
       { value: "20 of 20", label: "games reach the 1,000-pipe cap on Easy, and again on Normal, using seeds the agent never saw" },
-      { value: "848", label: "average pipes on Hard, up from 113–460 before the speed input and domain randomisation" },
+      { value: "848", label: "average pipes on Hard, up from 113\u2060–\u2060460 before the speed input and domain randomisation" },
       { value: "51", label: "pytest tests, run by GitHub Actions" },
       { value: "12×", label: "faster training after a thread fix" },
     ],
@@ -154,7 +155,7 @@ export const projects: Project[] = [
       {
         heading: "What broke",
         body: [
-          "The best early agent was perfect on Normal but averaged only 113–460 pipes on Hard. It had no way to see how fast the pipes were moving.",
+          "The best early agent was perfect on Normal but averaged only 113\u2060–\u2060460 pipes on Hard. It had no way to see how fast the pipes were moving.",
           "Training also peaked and then got worse. With uniform replay, one run fell from 1,000 pipes to 14.",
         ],
         src: "Resume, Projects: FlappyBird RL. Replay collapse: repository README",
@@ -220,7 +221,7 @@ export const projects: Project[] = [
     line: "A student well-being web app. I built the Python data pipeline and the Insights page.",
     role: "Data pipeline and Insights page, in a team of three",
     stack: ["Python", "Pandas", "Next.js", "TypeScript", "MongoDB", "Chart.js"],
-    figure: { value: "Six", label: "interactive charts on the Insights page, each with its limitations stated" },
+    hook: "19 of the 20 factors in the data track stress suspiciously well. The page says so.",
     sections: [
       {
         heading: "The app",
@@ -249,7 +250,7 @@ export const projects: Project[] = [
       { src: "/work/mindscope/landing.webp", w: 1366, h: 860, alt: "MindScope’s landing page asking “How are you, really?”", caption: "The landing page, built by the team." },
       { src: "/work/mindscope/dashboard.webp", w: 1024, h: 1762, alt: "MindScope’s dashboard with a demo account’s mood trend, check-ins and calendar", caption: "The top of the student dashboard with a demo account, built by the team." },
     ],
-    src: "Resume, Projects: MindScope",
+    src: "Resume, Projects: MindScope. Data caveat: repository README",
   },
   {
     slug: "groundwater-forecasting",
@@ -262,7 +263,6 @@ export const projects: Project[] = [
     line: "Five forecasting models, one question: which should you trust with groundwater?",
     role: "Research with Dr. Manoj Kumar",
     stack: ["ARIMA", "Prophet", "LSTM", "XGBoost", "GARCH"],
-    figure: { value: "Five", label: "models compared on RMSE and MAE" },
     sections: [
       {
         heading: "The work",

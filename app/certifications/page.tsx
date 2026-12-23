@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import CertShelf from "@/components/CertShelf";
 import PageTop from "@/components/PageTop";
 import Src from "@/components/Src";
 import { certs } from "@/content/certs";
 import { resumeCertIds } from "@/content/site";
-export const metadata: Metadata = { title: "Certifications", description: "Certifications in neural networks, CUDA C++ and statistics, with links to verify them.", alternates: { canonical: "/certifications" } };
+import { meta } from "@/lib/meta";
+export const metadata = meta("/certifications", "Certifications", "Certifications in neural networks, CUDA C++ and statistics, with links to verify them.");
 export default function CertificationsPage() {
   const sorted = [...certs].sort((a, b) => b.issued.localeCompare(a.issued));
   const top = resumeCertIds.map((id) => certs.find((c) => c.id === id)!);

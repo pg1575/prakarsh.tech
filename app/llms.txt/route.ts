@@ -24,5 +24,5 @@ ${projects.map((p) => `### ${p.fullTitle ?? p.title} (${p.year}${p.status ? `, $
 ## Skills
 ${skills.map((g) => `- ${g.group}: ${g.items.map((s) => s.name).join(", ")}`).join("\n")}
 `;
-  return new Response(t, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  return new Response(t.replace(/\u2060/g, ""), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

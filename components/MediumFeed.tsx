@@ -28,7 +28,7 @@ export async function loadPosts(user: string): Promise<Post[]> {
 export default async function MediumFeed({ user, limit = 20 }: { user: string; limit?: number }) {
   const posts = (await loadPosts(user)).slice(0, limit);
   if (!posts.length) {
-    return <div className="empty-box">New posts show up here automatically. <a href={`https://medium.com/@${user}`} target="_blank" rel="noreferrer">Read on Medium</a></div>;
+    return <div className="empty-box">The posts didn’t load from Medium just now. <a href={`https://medium.com/@${user}`} target="_blank" rel="noreferrer">Read them on Medium</a></div>;
   }
   return (
     <ul className="posts">

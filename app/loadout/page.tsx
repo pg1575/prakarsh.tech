@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import PageTop from "@/components/PageTop";
 import { loadout } from "@/content/extra";
-export const metadata: Metadata = { title: "Hardware", description: "The laptops and phones Prakarsh Goel uses.", alternates: { canonical: "/loadout" } };
+import { meta } from "@/lib/meta";
+export const metadata = meta("/loadout", "Hardware", "The laptops and phones Prakarsh Goel uses.");
 export default function LoadoutPage() {
   return (
     <>

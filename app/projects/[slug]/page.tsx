@@ -6,6 +6,7 @@ import Loop from "@/components/Loop";
 import Src from "@/components/Src";
 import Visual from "@/components/Visual";
 import { projects, site } from "@/content/site";
+import { meta } from "@/lib/meta";
 
 type P = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
   const q = projects.find((x) => x.slug === slug);
   if (!q) return {};
-  return { title: q.title, description: q.line, alternates: { canonical: `/projects/${q.slug}` }, openGraph: { title: q.title, description: q.line, url: `/projects/${q.slug}` } };
+  return meta(`/projects/${q.slug}`, q.title, q.line);
 }
 
 export default async function ProjectPage({ params }: P) {
@@ -24,9 +25,13 @@ export default async function ProjectPage({ params }: P) {
   if (i < 0) notFound();
   const p = projects[i], next = projects[(i + 1) % projects.length];
   const ld = { "@context": "https://schema.org", "@type": p.repo ? "SoftwareSourceCode" : "CreativeWork", name: p.fullTitle ?? p.title, description: p.line, url: `${site.url}/projects/${p.slug}`, author: { "@type": "Person", name: site.name, url: site.url }, dateCreated: p.year, ...(p.repo && { codeRepository: p.repo }) };
+  const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Projects", item: `${site.url}/projects` },
+    { "@type": "ListItem", position: 2, name: p.title, item: `${site.url}/projects/${p.slug}` },
+  ] };
   return (
     <article className="case">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, crumbs]) }} />
       <header className="case-top">
         <div className="wrap">
           <p className="crumb"><Link href="/projects">Projects</Link></p>

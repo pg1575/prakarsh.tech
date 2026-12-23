@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site, links } from "@/content/site";
 import Clock from "./Clock";
+import Fracture from "./Fracture";
 import CopyEmail from "./CopyEmail";
 import Visits from "./Visits";
 import Src from "./Src";
@@ -10,7 +11,7 @@ export default function Footer() {
     <footer>
       <section className="contact" id="contact" aria-labelledby="contact-h">
         <div className="wrap">
-          <h2 id="contact-h">Got something worth breaking?</h2>
+          <h2 id="contact-h"><span className="sr">Got something worth breaking?</span><span aria-hidden>Got something<br />worth <Fracture word="breaking?" /></span></h2>
           <a className="contact-mail" href={`mailto:${site.email}`}>{site.email.split("@")[0]}<wbr />@{site.email.split("@")[1]}</a>
           <div className="contact-row">
             <CopyEmail value={site.email} />

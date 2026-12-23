@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import PageTop from "@/components/PageTop";
 import Player from "@/components/Player";
 import Tracklist from "@/components/Tracklist";
 import playlist from "@/content/playlist.json";
-export const metadata: Metadata = { title: "Music", description: "Prakarsh Goel’s playlist.", alternates: { canonical: "/music" } };
+import { meta } from "@/lib/meta";
+export const metadata = meta("/music", "Music", "Prakarsh Goel’s playlist.");
 
 const secs = (t: string) => t.split(":").map(Number).reduce((a, b) => a * 60 + b, 0);
 

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import Fracture from "@/components/Fracture";
+import Headline, { BreakButton } from "@/components/Headline";
 import LabLoader from "@/components/LabLoader";
 import SkillMap from "@/components/SkillMap";
 import Src from "@/components/Src";
@@ -19,14 +19,7 @@ export default async function Home() {
     <>
       <section className="hero">
         <div className="wrap">
-          <h1>
-            <span className="sr">Prakarsh Goel builds models, then breaks them.</span>
-            <span className="hero-type" aria-hidden>
-              <span className="l1">Prakarsh Goel</span>
-              <span className="l2">builds models,</span>
-              <span className="l3">then <Fracture word="breaks" /> them.</span>
-            </span>
-          </h1>
+          <Headline />
           <div className="hero-foot">
             <Image src="/images/portrait.webp" alt="Prakarsh Goel" width={132} height={132} priority />
             <div>
@@ -36,6 +29,7 @@ export default async function Home() {
             <div className="hero-cta">
               <a className="btn" href="#projects">See the projects</a>
               <Link className="btn line" href="/resume">Read my resume</Link>
+              <BreakButton />
             </div>
           </div>
         </div>
@@ -56,6 +50,7 @@ export default async function Home() {
                 <p className="meta">{p.area}, {p.year}{p.status && <>. {p.status}</>}</p>
                 <h3><Link href={`/projects/${p.slug}`}>{p.title}</Link></h3>
                 <p>{p.line}</p>
+                {p.hook && <p className="hook">{p.hook}</p>}
                 {p.figure && <p className="figure"><b>{p.figure.value}</b> {p.figure.label}</p>}
                 <Src>{p.src}</Src>
               </div>
@@ -110,11 +105,11 @@ export default async function Home() {
 
       <section className="about" aria-labelledby="about-h">
         <div className="wrap about-in">
-          <Image src="/images/hero.webp" alt="Prakarsh at his desk, giving two thumbs up behind an office mug" width={768} height={960} sizes="(max-width: 860px) 100vw, 40vw" />
+          <Image src="/images/runway.webp" alt="Prakarsh leaning on a flyover railing, watching an airport runway" width={1000} height={1250} sizes="(max-width: 860px) 100vw, 40vw" />
           <div>
             <h2 id="about-h" className="sr">About</h2>
             <blockquote>{quote}</blockquote>
-            <p>{education.short}, {education.school}, {education.years}. CGPA {education.cgpa}.</p>
+            <p>{education.short}<br />{education.school}, {education.years}<br />CGPA {education.cgpa}</p>
             <Src>{education.src}</Src>
             <p className="more"><Link href="/certifications">Certifications</Link> <Link href="/off-hours">What I do off hours</Link></p>
           </div>

@@ -16,6 +16,7 @@ const presets: { name: string; cfg: Cfg }[] = [
 ];
 const rng = (s: number) => () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
+const at = (v: number, lo: number, hi: number) => ({ ["--at" as string]: `${((v - lo) / (hi - lo)) * 100}%` });
 const newSeed = () => (Math.random() * 9000 + 1000) | 0;
 
 export default function Lab() {
@@ -39,7 +40,11 @@ export default function Lab() {
   const flap = useCallback(() => { const s = g.current; if (!s.dead) s.want = true; }, []);
 
   const draw = useCallback(() => {
-    const c = cv.current?.getContext("2d"); if (!c) return;
+    const el = cv.current, c = el?.getContext("2d"); if (!el || !c) return;
+    // Draw at the screen's own pixel density, up to 2x, so edges stay sharp.
+    const k = Math.min(2, Math.max(1, devicePixelRatio || 1));
+    if (el.width !== W * k) { el.width = W * k; el.height = H * k; }
+    c.setTransform(k, 0, 0, k, 0, 0);
     const s = g.current;
     c.fillStyle = "#1d1330"; c.fillRect(0, 0, W, H);
     s.pipes.forEach((p) => {
@@ -111,7 +116,7 @@ export default function Lab() {
   return (
     <div className="lab">
       <div className="lab-stage">
-        <canvas ref={cv} width={W} height={H} tabIndex={you ? 0 : -1} role="img"
+        <canvas ref={cv} width={W} height={H} tabIndex={you ? 0 : -1} role={you ? "application" : "img"}
           aria-label={you ? "You are flying. Press Space to flap." : "A square bird flies itself through gaps in moving pipes."}
           onPointerDown={(e) => { if (you) { e.preventDefault(); flap(); } }}
           onKeyDown={(e) => { if (you && (e.code === "Space" || e.code === "ArrowUp")) { e.preventDefault(); if (!e.repeat) flap(); } }} />
@@ -123,9 +128,9 @@ export default function Lab() {
         <div className="lab-presets" role="group" aria-label="Presets">
           {presets.map((p) => <button key={p.name} aria-pressed={JSON.stringify(p.cfg) === JSON.stringify(cfg)} onClick={() => change(p.cfg)}>{p.name}</button>)}
         </div>
-        <label>Pipe speed <output>{cfg.speed}</output><input type="range" min={2} max={12} step={0.5} value={cfg.speed} onChange={(e) => change({ speed: +e.target.value })} /></label>
-        <label>Gap <output>{cfg.gap}</output><input type="range" min={90} max={210} step={2} value={cfg.gap} onChange={(e) => change({ gap: +e.target.value })} /></label>
-        <label>Drift <output>{cfg.drift}</output><input type="range" min={0} max={90} step={5} value={cfg.drift} onChange={(e) => change({ drift: +e.target.value })} /></label>
+        <label>Pipe speed <output>{cfg.speed}</output><input type="range" min={2} max={12} step={0.5} value={cfg.speed} style={at(cfg.speed, 2, 12)} onChange={(e) => change({ speed: +e.target.value })} /></label>
+        <label>Gap <output>{cfg.gap}</output><input type="range" min={90} max={210} step={2} value={cfg.gap} style={at(cfg.gap, 90, 210)} onChange={(e) => change({ gap: +e.target.value })} /></label>
+        <label>Drift <output>{cfg.drift}</output><input type="range" min={0} max={90} step={5} value={cfg.drift} style={at(cfg.drift, 0, 90)} onChange={(e) => change({ drift: +e.target.value })} /></label>
         <div className="lab-btns">
           <button className="btn" onClick={() => setRun(!run)}>{run ? "Pause" : "Start"}</button>
           <button className="btn line" onClick={takeOver}>{you ? "Give it back" : "Fly it yourself"}</button>

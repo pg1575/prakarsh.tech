@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
-  openGraph: { type: "website", locale: "en_IN", siteName: site.name },
+  openGraph: { type: "website", locale: "en_IN", siteName: site.name, url: "/", title: `${site.name} builds models, then breaks them`, description: site.description },
   twitter: { card: "summary_large_image", creator: "@pg_1575" },
   alternates: { canonical: "/" },
 };

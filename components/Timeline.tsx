@@ -23,7 +23,7 @@ export default function Timeline() {
         {rows.map((r) => (
           <li key={r.id}>
             <a href={`/work#${r.id}`}>
-              <span className="tl-label"><b>{r.label}</b> {r.note}</span>
+              <span className="tl-label" style={{ ["--a" as string]: `${r.a}%` }}><b>{r.label}</b> {r.note}</span>
               <span className="tl-track" aria-hidden><i className={r.cls} style={{ left: `${r.a}%`, width: `${r.b - r.a}%` }} /></span>
             </a>
           </li>

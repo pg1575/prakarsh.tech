@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import PageTop from "@/components/PageTop";
 import Player from "@/components/Player";
 import playlist from "@/content/playlist.json";
-export const metadata: Metadata = { title: "Off hours", description: "Photos, music and hardware.", alternates: { canonical: "/off-hours" } };
+import { meta } from "@/lib/meta";
+export const metadata = meta("/off-hours", "Off hours", "Photos, music and hardware.");
 const rooms = [
-  { href: "/social", title: "Photos", line: "Hills, runways and the new desk.", img: "/images/runway.webp", alt: "Prakarsh leaning on a flyover railing beside an airport runway" },
+  { href: "/social", title: "Photos", line: "Hills, runways and the new desk.", img: "/images/kainchi.webp", alt: "Prakarsh at the Kainchi Dham temple complex, with forested hills behind" },
 ];
 export default function OffHours() {
   return (

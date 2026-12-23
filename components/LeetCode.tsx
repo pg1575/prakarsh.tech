@@ -34,7 +34,7 @@ export async function loadLeetCode(user: string): Promise<LCData | null> {
 export default async function LeetCode({ user }: { user: string }) {
   const d = await loadLeetCode(user);
   const url = `https://leetcode.com/u/${user}/`;
-  if (!d) return <a className="btn line" href={url} target="_blank" rel="noreferrer">Open LeetCode profile</a>;
+  if (!d) return <p className="heat-block"><a className="btn line" href={url} target="_blank" rel="noreferrer">See my LeetCode profile</a></p>;
   return (
     <div className="heat-block">
       <h3><a href={url} target="_blank" rel="noreferrer">{d.solved.All} LeetCode problems solved</a> <small>{d.solved.Easy} easy, {d.solved.Medium} medium, {d.solved.Hard} hard</small></h3>
