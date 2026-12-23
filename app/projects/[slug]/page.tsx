@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
   const q = projects.find((x) => x.slug === slug);
   if (!q) return {};
-  return meta(`/projects/${q.slug}`, q.title, q.line);
+  return meta(`/projects/${q.slug}`, q.title, q.line, { url: `/projects/${q.slug}/opengraph-image`, alt: `${q.title}, by Prakarsh Goel` });
 }
 
 export default async function ProjectPage({ params }: P) {

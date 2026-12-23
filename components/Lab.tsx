@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const W = 960, H = 400, X = 190, R = 13, PIPE = 62, G = 0.42, FLAP = -6.9;
 type Cfg = { speed: number; gap: number; drift: number };
 type Fail = { id: number; seed: number; pipes: number; why: string; cfg: Cfg; you: boolean; flaps: number[] };
+type Replay = { seed: number; flaps?: number[] }; // without flaps, the pilot flies it again, which gives the same result
 type Pipe = { x: number; c: number; p: number; hit: boolean };
 const presets: { name: string; cfg: Cfg }[] = [
   { name: "Gentle", cfg: { speed: 3.5, gap: 170, drift: 0 } },
@@ -27,7 +28,8 @@ export default function Lab() {
   const [log, setLog] = useState<Fail[]>([]);
   const [score, setScore] = useState(0);
   const [best, setBest] = useState(0);
-  const [replay, setReplay] = useState<Fail | null>(null);
+  const [replay, setReplay] = useState<Replay | null>(null);
+  const [copied, setCopied] = useState(0);
   const live = useRef({ cfg, you, run, replay });
   live.current = { cfg, you, run, replay };
   const g = useRef({ seed: 1, rand: rng(1), y: H / 2, v: 0, pipes: [] as Pipe[], n: 0, t: 0, dead: 0, trail: [] as number[], flaps: [] as number[], want: false });
@@ -73,7 +75,7 @@ export default function Lab() {
     const next = s.pipes.find((p) => p.x + PIPE > X - R)!;
     // The rule: flap when the bird is about to sink below a line just under the middle of the next gap.
     const auto = s.y + s.v * 2 > mid(next) + Math.min(k.gap / 2 - R - 14, 34) && s.v > -1;
-    if (rp ? rp.flaps.includes(s.t) : you ? s.want : auto) { s.v = FLAP; s.flaps.push(s.t); }
+    if (rp?.flaps ? rp.flaps.includes(s.t) : you ? s.want : auto) { s.v = FLAP; s.flaps.push(s.t); }
     s.want = false;
     s.v += G; s.y += s.v;
     s.trail.push(s.y); if (s.trail.length > 44) s.trail.shift();
@@ -85,7 +87,7 @@ export default function Lab() {
       if (s.y - R < mid(next) - k.gap / 2) why = "clipped the upper pipe"; else if (s.y + R > mid(next) + k.gap / 2) why = "clipped the lower pipe";
       if (why) next.hit = true;
     }
-    if (why) { s.dead = 1; if (rp) return; const f = { id: Date.now(), seed: s.seed, pipes: s.n, why, cfg: k, you, flaps: s.flaps }; setLog((l) => [f, ...l].slice(0, 4)); }
+    if (why) { s.dead = 1; if (rp?.flaps) return; const f = { id: Date.now(), seed: s.seed, pipes: s.n, why, cfg: k, you, flaps: s.flaps }; setLog((l) => [f, ...l].slice(0, 4)); }
   }, [reset]);
 
   // Fixed 60 Hz physics, whatever the display's refresh rate. Stops when off screen or in a background tab.
@@ -109,8 +111,24 @@ export default function Lab() {
   }, [draw, reset, step]);
 
   // Any change starts a fresh run, so the settings in the log always describe the whole run.
+  // Opened from a shared link: load that crash and play it.
+  useEffect(() => {
+    const m = location.search.match(/[?&]crash=(\d{1,6})-(\d+(?:\.5)?)-(\d+)-(\d+)/);
+    if (!m) return;
+    const [seed, speed, gap, drift] = m.slice(1).map(Number);
+    if (speed < 2 || speed > 12 || gap < 90 || gap > 210 || drift > 90) return;
+    setCfg({ speed, gap, drift }); setReplay({ seed }); setRun(true); reset(seed);
+    document.getElementById("lab")?.scrollIntoView();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const change = (c: Partial<Cfg>) => { setReplay(null); setCfg({ ...cfg, ...c }); reset(newSeed()); };
   const again = (f: Fail) => { setReplay(f); setYou(false); setCfg(f.cfg); setRun(true); reset(f.seed); cv.current?.scrollIntoView({ block: "nearest" }); };
+  // A link that replays one of the pilot's crashes for whoever opens it.
+  const share = (f: Fail) => {
+    const url = `${location.origin}/?crash=${[f.seed, f.cfg.speed, f.cfg.gap, f.cfg.drift].join("-")}#lab`;
+    navigator.clipboard?.writeText(url).then(() => { setCopied(f.id); setTimeout(() => setCopied(0), 2000); }, () => {});
+  };
   const takeOver = () => { setReplay(null); setYou(!you); setRun(true); reset(newSeed()); if (!you) cv.current?.focus(); };
 
   return (
@@ -139,7 +157,7 @@ export default function Lab() {
       <div className="lab-log">
         <h3>Failure log</h3>
         {log.length === 0 ? <p>Nothing has broken yet. Turn something up.</p> : (
-          <ol>{log.map((f) => <li key={f.id}><b>{f.you ? "You" : "It"} {f.why} after {f.pipes} {f.pipes === 1 ? "pipe" : "pipes"}</b><span>Seed {f.seed}, speed {f.cfg.speed}, gap {f.cfg.gap}, drift {f.cfg.drift}</span><button onClick={() => again(f)} aria-label={`Replay seed ${f.seed}`}>Replay it</button></li>)}</ol>
+          <ol>{log.map((f) => <li key={f.id}><b>{f.you ? "You" : "It"} {f.why} after {f.pipes} {f.pipes === 1 ? "pipe" : "pipes"}</b><span>Seed {f.seed}, speed {f.cfg.speed}, gap {f.cfg.gap}, drift {f.cfg.drift}</span><button onClick={() => again(f)} aria-label={`Replay it, seed ${f.seed}`}>Replay it</button>{!f.you && <button onClick={() => share(f)} aria-label={copied === f.id ? "Link copied" : `Copy link to seed ${f.seed}`}>{copied === f.id ? "Link copied" : "Copy link"}</button>}</li>)}</ol>
         )}
       </div>
     </div>

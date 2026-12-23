@@ -12,19 +12,19 @@ export default function ProjectList() {
   return (
     <div className="index wrap">
       <ol>
-        {projects.map((p) => (
+        {projects.map((p, i) => (
           <li key={p.slug} id={p.slug} className={p.slug === cur ? "on" : undefined} onPointerEnter={(e) => e.pointerType === "mouse" && setCur(p.slug)} onFocus={() => setCur(p.slug)}>
             <Link href={`/projects/${p.slug}`}>
               <span className="index-title">{p.title}</span>
               <span className="index-line">{p.line}</span>
               <span className="index-meta">{p.kind}, {p.year}{p.status && <>. {p.status}</>}</span>
             </Link>
-            <div className="index-peek" aria-hidden inert><Visual p={p} still /></div>
+            <div className="index-peek" aria-hidden inert><Visual p={p} still priority={i === 0} /></div>
             <Src repo={p.repo}>{p.src}</Src>
           </li>
         ))}
       </ol>
-      <div className="index-panel" aria-hidden inert><div key={cur}><Visual p={shown} still /></div></div>
+      <div className="index-panel" aria-hidden inert><div key={cur}><Visual p={shown} still priority={cur === projects[0].slug} /></div></div>
     </div>
   );
 }

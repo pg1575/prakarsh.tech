@@ -8,6 +8,7 @@ export default function LabLoader() {
   const el = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   useEffect(() => {
+    if (/[?&]crash=/.test(location.search)) { setNear(true); return; }
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "800px" });
     io.observe(el.current!);
     return () => io.disconnect();

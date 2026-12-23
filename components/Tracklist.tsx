@@ -45,13 +45,13 @@ export default function Tracklist({ tracks, list }: { tracks: T[]; list: string 
         ))}
       </ol>
       <nav className="pager" aria-label="Playlist pages">
-        <button onClick={() => go(page - 1)} disabled={page === 1} aria-label="Previous page">‹ Prev</button>
+        <button onClick={() => go(page - 1)} disabled={page === 1} aria-label="Previous page">Previous</button>
         <div className="pager-nums">
           {pages(page, total).map((p, i) => p === "…" ? <span key={`e${i}`}>…</span> : (
             <button key={p} aria-current={p === page ? "page" : undefined} onClick={() => go(p)}>{p}</button>
           ))}
         </div>
-        <button onClick={() => go(page + 1)} disabled={page === total} aria-label="Next page">Next ›</button>
+        <button onClick={() => go(page + 1)} disabled={page === total} aria-label="Next page">Next</button>
       </nav>
       <p className="pager-note">
         Tracks {(page - 1) * PER + 1}–{Math.min(page * PER, tracks.length)} of {tracks.length}

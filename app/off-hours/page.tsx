@@ -14,7 +14,7 @@ export default function OffHours() {
       <PageTop title="Off hours"><p>The part that isn’t on the resume.</p></PageTop>
       <div className="wrap rooms">
         {rooms.map((r) => (
-          <Link href={r.href} key={r.href} className="room"><Image src={r.img} alt={r.alt} width={1000} height={1250} sizes="(max-width: 860px) 100vw, 45vw" /><b>{r.title}</b><span>{r.line}</span></Link>
+          <Link href={r.href} key={r.href} className="room"><Image src={r.img} alt={r.alt} width={1000} height={1250} sizes="(max-width: 860px) 50vw, 40vw" priority /><b>{r.title}</b><span>{r.line}</span></Link>
         ))}
         <Link href="/music" className="room"><span className="specimen alt" aria-hidden><i>Punjabi</i><i>Haryanvi</i><i>Bollywood</i></span><b>Music</b><span>{playlist.tracks.length} tracks, zero skips.</span></Link>
         <div className="room-side"><Player /><Link href="/loadout" className="room"><b>Hardware</b><span>Two MacBooks and two phones.</span></Link><Link href="/paper-shelf" className="room"><b>Paper shelf</b><span>What I read for my capstone.</span></Link></div>
