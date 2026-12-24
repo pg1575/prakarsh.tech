@@ -505,6 +505,7 @@ export const work: Work[] = [
     summary:
       "Played the data scientist at a Boston housing agency: explored U.S. Census housing data, visualised it, and used hypothesis tests and regression to answer management’s questions.",
     repo: "https://github.com/pg1575/Project---Boston-Housing-Data-Analysis",
+    demo: "/boston",
     media: [{ src: "/work/boston-heatmap.webp", alt: "Correlation heatmap of the Boston housing features" }],
     sections: [
       {
@@ -514,6 +515,13 @@ export const work: Work[] = [
           "ANOVA: median value differs across age groups of the housing stock (F = 36.4, p ≈ 2×10⁻¹⁵).",
           "Pearson: nitric-oxide levels rise with industrial land share (r = 0.76).",
           "OLS regression: distance to employment centres explains little of home value on its own (R² = 0.06).",
+        ],
+      },
+      {
+        heading: "In your browser",
+        body: [
+          "The live demo turns the 506 neighbourhoods into houses. Shuffle them to see what luck alone can do, then take a second look at each answer: the river gap shrinks, the age gap vanishes, the link between industry and air holds, and the distance line flips.",
+          "The page runs every test itself and matches SciPy and statsmodels. One file of plain JavaScript, built with help from Claude.",
         ],
       },
     ],
