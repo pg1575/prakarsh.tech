@@ -421,6 +421,7 @@ export const work: Work[] = [
     summary:
       "A Flappy Bird game with a Deep Q-Network agent that learns to play it. Play it yourself, watch the AI think in real time, train a new agent from scratch inside the game, or race it on identical pipes. A full rebuild of my college project.",
     repo: "https://github.com/pg1575/flappy-bird",
+    demo: "/flappy",
     media: [
       {
         src: "/work/flappybird-watch-ai.webp",
@@ -448,6 +449,14 @@ export const work: Work[] = [
         body: [
           "A deterministic, frame-based engine separated from rendering runs at about 1M frames/s, wrapped in a Gymnasium environment that passes check_env. The rebuild fixed v1 bugs: rewards accumulating across steps, a score that counted time instead of pipes, and pipes spawned on a real-time clock.",
           "In pygame at 60 FPS (under 8 ms a frame): Watch AI shows a live network view, gradient-saliency explanations of each decision, Q-values and sensor overlays from 1x to MAX speed; Train AI has a live dashboard; Human vs AI races three calibrated AI levels on identical pipes.",
+        ],
+      },
+      {
+        heading: "In your browser",
+        body: [
+          "The live demo runs the trained network itself: race it through the same gaps, watch the ten numbers it sees turn into a flap or a glide, and pick a world on a map of where it holds up and where it crashes. In 80 test games it matched the Python version frame for frame.",
+          "The map also shows its limit. With pipes slower than any it trained on, it crashes at the first gap, even when the gap is wide.",
+          "One file of plain JavaScript with new artwork. Built with help from Claude.",
         ],
       },
       {
