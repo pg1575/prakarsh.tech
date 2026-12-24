@@ -21,7 +21,7 @@ export default function ProjectsPage() {
             <article className="proj" id={w.slug} key={w.slug} data-mm>
               <div className="window">
                 <div className="window-bar"><i /><i /><i /><span>{w.slug}</span></div>
-                <div className="window-body">{w.media?.[0] ? <img src={w.media[0].src} alt={w.media[0].alt} /> : art[w.slug]}</div>
+                <div className="window-body">{w.media?.[0] ? (w.demo ? <a className="to-demo" href={w.demo} target="_blank" rel="noreferrer"><img src={w.media[0].src} alt={w.media[0].alt} /></a> : <img src={w.media[0].src} alt={w.media[0].alt} />) : art[w.slug]}</div>
               </div>
               <p className="label sub">{cat[w.slug]} · {w.year}{w.status && <> · <span className="review">{w.status}</span></>}</p>
               <h2>{w.title}</h2>
@@ -37,6 +37,7 @@ export default function ProjectsPage() {
                 </div>
               ))}
               <div className="proj-links">
+                {w.demo && <a className="chip demo" href={w.demo} target="_blank" rel="noreferrer"><ArrowUpRight /> Live demo</a>}
                 {w.repo ? <a className="chip" href={w.repo} target="_blank" rel="noreferrer"><GitHub /> Source code</a> : <span className="chip" style={{ color: "var(--fg-subtle)" }}><GitHub /> Source · coming soon</span>}
                 {w.paper && <a className="chip" href={w.paper} target="_blank" rel="noreferrer"><ArrowUpRight /> Paper</a>}
                 {w.advisor && <span className="chip" style={{ color: "var(--fg-subtle)" }}>With {w.advisor}</span>}

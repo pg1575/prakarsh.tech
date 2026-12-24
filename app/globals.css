@@ -350,6 +350,7 @@ body.agent-mode .cursor-bloom, body.agent-mode .minimap, body.agent-mode .rail {
 .window-bar span { margin-left: 10px; font-family: var(--display); font-size: 10px; letter-spacing: .2em; color: var(--fg-subtle); text-transform: uppercase; }
 .window-body { aspect-ratio: 16 / 9; overflow: hidden; }
 .window-body svg, .window-body img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.window-body .to-demo { display: block; height: 100%; }
 .proj h2 { font-family: var(--display); font-weight: 400; font-size: 24px; letter-spacing: .04em; text-transform: uppercase; margin: 8px 0 14px; }
 .proj > .label.sub { margin-top: 18px; }
 .proj p { color: var(--fg-muted); font-size: 15px; line-height: 1.6; margin: 0 0 16px; }
@@ -359,6 +360,7 @@ body.agent-mode .cursor-bloom, body.agent-mode .minimap, body.agent-mode .rail {
 .proj .metric b { display: block; font-family: var(--display); font-weight: 400; font-size: 22px; color: var(--accent); }
 .proj .metric span { font-family: var(--display); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--fg-subtle); }
 .proj-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.proj-links .demo { border-color: var(--accent); background: var(--accent); color: #fff; }
 .review { color: #ffc94d; }
 @media (max-width: 860px) { .proj-layout { grid-template-columns: 1fr; } .proj-index { position: static; display: none; } }
 

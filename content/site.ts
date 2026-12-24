@@ -210,6 +210,7 @@ export type Work = {
   sections: { heading: string; body: string[] }[];
   repo?: string; // add your GitHub link — the button appears automatically
   paper?: string; // add once published
+  demo?: string; // a live page — the button appears and the preview links to it
   media?: { src: string; alt: string; caption?: string }[]; // put files in /public/work/<slug>/
 };
 
@@ -224,7 +225,8 @@ export const work: Work[] = [
     year: "2026",
     status: "In preparation",
     advisor: "Dipika Jain",
-    // Add `repo: "https://github.com/pg1575/mood-reliability"` once that repository is public.
+    repo: "https://github.com/pg1575/mood-reliability",
+    demo: "/mood",
     stack: ["Python", "Pandas", "SciPy", "scikit-learn", "Qwen3-4B", "AI agents", "JavaScript"],
     metrics: [
       { value: "41,104", label: "public posts analysed" },
@@ -265,7 +267,7 @@ export const work: Work[] = [
       {
         heading: "The web page",
         body: [
-          "The preview above is an interactive page made for the project: add posts with a slider and watch the noise settle, browse every real curve, guess which charts are noise against the AI, or check your own CSV file without it leaving the browser.",
+          "The live demo is an interactive page: add posts with a slider and watch the noise settle, browse every real curve, guess which charts are noise against the AI, or check your own CSV file without it leaving the browser.",
           "Analysis in Python, Qwen3-4B run locally, and one file of plain JavaScript for the page. Built with help from Claude.",
         ],
       },
